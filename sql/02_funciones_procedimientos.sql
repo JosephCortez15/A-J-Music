@@ -1,19 +1,22 @@
---  A&J MUSIC - Plataforma de musica
+-- =====================================================================
+--  A&J MUSIC - Plataforma de streaming de música
 --  PARTE 2: FUNCIONES, PROCEDIMIENTOS Y TRIGGERS
 --  Requisito: haber ejecutado antes 01_tablas.sql
 --
 --  Diferencia clave:
---    FUNCION       = calcula y DEVUELVE un valor. Se usa dentro de un SELECT.
---    PROCEDIMIENTO = EJECUTA un proceso de negocio completo. Se llama con CALL.
---    TRIGGER       = se dispara SOLO cuando pasa algo en una tabla (INSERT/UPDATE).
-
+--    FUNCIÓN       -> calcula y DEVUELVE un valor. Se usa dentro de un SELECT.
+--    PROCEDIMIENTO -> EJECUTA un proceso de negocio completo. Se llama con CALL.
+--    TRIGGER       -> se dispara SOLO cuando pasa algo en una tabla (INSERT/UPDATE).
+-- =====================================================================
 
 SET search_path TO oltp;
 
 
+-- =====================================================================
 -- 1. FUNCIONES (devuelven un valor)
+-- =====================================================================
 
--- 1.1 Calcula la regalia de un artista: ingresos x porcentaje / 100
+-- 1.1 Calcula la regalía de un artista: ingresos x porcentaje / 100
 CREATE OR REPLACE FUNCTION fn_calcular_regalia(p_ingresos DECIMAL, p_porcentaje DECIMAL)
 RETURNS DECIMAL
 LANGUAGE plpgsql
@@ -39,8 +42,8 @@ BEGIN
 END;
 $$;
 
--- 1.3 Cuenta cuantas cuentas se registraron desde un mismo dispositivo
-CREATE OR REPLACE FUNCTION fn_cuentas_por_dispositivo(p_huella VARCHAR)
+-- 1.3 Cuenta cuántas cuentas se registraron desde un mismo dispositivo
+CREATE OR REPLACE FUNCTION fn_cuentas_por_dispositivo(p_id_dispositivo INT)
 RETURNS INT
 LANGUAGE plpgsql
 AS $$
@@ -49,15 +52,50 @@ DECLARE
 BEGIN
     SELECT COUNT(DISTINCT id_usuario) INTO v_cantidad
       FROM registro_dispositivo
-     WHERE huella_hash = p_huella;
+     WHERE id_dispositivo = p_id_dispositivo;
     RETURN v_cantidad;
 END;
 $$;
 
 
--- 2. TRIGGERS (se disparan solos)
+-- 1.4 Convierte la huella del dispositivo en un hash SHA-256 (64 caracteres).
+--     Es irreversible: del hash no se pueden recuperar los datos del dispositivo.
+CREATE OR REPLACE FUNCTION fn_generar_hash(p_texto VARCHAR)
+RETURNS VARCHAR
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    RETURN ENCODE(SHA256(CONVERT_TO(p_texto, 'UTF8')), 'hex');
+END;
+$$;
 
--- 2.1 PAGO FALLIDO: si un pago llega como 'Fallido', la suscripcion se
+-- 1.5 IDENTIFICADOR ÚNICO AUTOMÁTICO: recibe la huella del dispositivo (texto),
+--     la convierte en hash y devuelve el id de ESE dispositivo.
+--     - Si el dispositivo ya existe: devuelve su id y actualiza su última visita.
+--     - Si es nuevo: lo crea y devuelve el id nuevo.
+CREATE OR REPLACE FUNCTION fn_obtener_dispositivo(p_huella VARCHAR, p_tipo VARCHAR)
+RETURNS INT
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_hash            VARCHAR(64) := fn_generar_hash(p_huella);   -- hash automático
+    v_id_dispositivo  INT;
+BEGIN
+    INSERT INTO dispositivo (huella_hash, tipo_dispositivo)
+    VALUES (v_hash, p_tipo)
+    ON CONFLICT (huella_hash) DO UPDATE SET ultima_vez = CURRENT_TIMESTAMP
+    RETURNING id_dispositivo INTO v_id_dispositivo;
+
+    RETURN v_id_dispositivo;
+END;
+$$;
+
+
+-- =====================================================================
+-- 2. TRIGGERS (se disparan solos)
+-- =====================================================================
+
+-- 2.1 PAGO FALLIDO: si un pago llega como 'Fallido', la suscripción se
 --     suspende y la cuenta baja a Free. El usuario NO se elimina y el
 --     cambio queda en historial_cuenta.
 CREATE OR REPLACE FUNCTION fn_trg_pago_fallido()
@@ -68,7 +106,7 @@ DECLARE
     v_id_usuario INT;
 BEGIN
     IF NEW.estado = 'Fallido' THEN
-        -- De quien es la suscripcion de este pago?
+        -- ¿De quién es la suscripción de este pago?
         SELECT id_usuario INTO v_id_usuario
           FROM suscripcion
          WHERE id_suscripcion = NEW.id_suscripcion;
@@ -93,9 +131,10 @@ FOR EACH ROW
 EXECUTE FUNCTION fn_trg_pago_fallido();
 
 
--- 2.2 CONTROL DE CUENTAS MULTIPLES: antes de guardar un registro nuevo
+-- 2.2 CONTROL DE CUENTAS MÚLTIPLES: antes de guardar un registro nuevo
+--     - Dispositivo bloqueado por el admin -> se BLOQUEA el registro
 --     - Mismo dispositivo con 2 cuentas  -> se BLOQUEA la tercera
---     - Misma IP con 2 o mas cuentas     -> solo se marca ALERTA
+--     - Misma IP con 2 o más cuentas     -> solo se marca ALERTA
 --       (familias, universidades y operadoras comparten IP)
 CREATE OR REPLACE FUNCTION fn_trg_control_registro()
 RETURNS TRIGGER
@@ -104,12 +143,17 @@ AS $$
 DECLARE
     v_cuentas_ip INT;
 BEGIN
-    -- Regla 1: maximo 2 cuentas por dispositivo (usa la funcion 1.3)
-    IF fn_cuentas_por_dispositivo(NEW.huella_hash) >= 2 THEN
+    -- Regla 0: un dispositivo bloqueado no puede crear cuentas
+    IF (SELECT bloqueado FROM dispositivo WHERE id_dispositivo = NEW.id_dispositivo) THEN
+        RAISE EXCEPTION 'Este dispositivo está bloqueado. No se permite crear cuentas.';
+    END IF;
+
+    -- Regla 1: máximo 2 cuentas por dispositivo (usa la función 1.3)
+    IF fn_cuentas_por_dispositivo(NEW.id_dispositivo) >= 2 THEN
         RAISE EXCEPTION 'Este dispositivo ya tiene 2 cuentas. No se permite crear otra.';
     END IF;
 
-    -- Regla 2: si la IP ya tiene 2 o mas cuentas, se deja una alerta
+    -- Regla 2: si la IP ya tiene 2 o más cuentas, se deja una alerta
     SELECT COUNT(DISTINCT id_usuario) INTO v_cuentas_ip
       FROM registro_dispositivo
      WHERE direccion_ip = NEW.direccion_ip;
@@ -129,10 +173,12 @@ FOR EACH ROW
 EXECUTE FUNCTION fn_trg_control_registro();
 
 
+-- =====================================================================
 -- 3. PROCEDIMIENTOS (procesos de negocio completos, se llaman con CALL)
+-- =====================================================================
 
--- 3.0 Registro de un perfil nuevo. Aplica la regla "un numero de celular = un perfil"
---     y registra el dispositivo (lo que dispara el control de cuentas multiples).
+-- 3.0 Registro de un perfil nuevo. Aplica la regla "un número de celular = un perfil"
+--     y registra el dispositivo (lo que dispara el control de cuentas múltiples).
 --     Si algo falla, NADA se guarda: ni el usuario ni su registro.
 CREATE OR REPLACE PROCEDURE sp_registrar_usuario(
     p_nombre       VARCHAR,
@@ -148,18 +194,19 @@ CREATE OR REPLACE PROCEDURE sp_registrar_usuario(
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    v_id_usuario INT;
+    v_id_usuario      INT;
+    v_id_dispositivo  INT;
 BEGIN
-    -- Regla 1: el numero de celular es obligatorio y no puede tener otro perfil
+    -- Regla 1: el número de celular es obligatorio y no puede tener otro perfil
     IF p_telefono IS NULL THEN
-        RAISE EXCEPTION 'El numero de celular es obligatorio para crear un perfil';
+        RAISE EXCEPTION 'El número de celular es obligatorio para crear un perfil';
     END IF;
 
     IF EXISTS (SELECT 1 FROM usuario WHERE telefono = p_telefono) THEN
-        RAISE EXCEPTION 'El numero % ya tiene un perfil registrado', p_telefono;
+        RAISE EXCEPTION 'El número % ya tiene un perfil registrado', p_telefono;
     END IF;
 
-    -- Crear el perfil (el celular queda verificado tras el codigo SMS)
+    -- Crear el perfil (el celular queda verificado tras el código SMS)
     INSERT INTO usuario (nombre, apellido, email, password_hash, id_pais, telefono, telefono_verificado)
     VALUES (p_nombre, p_apellido, p_email, p_password, p_id_pais, p_telefono, TRUE)
     RETURNING id_usuario INTO v_id_usuario;
@@ -167,9 +214,12 @@ BEGIN
     -- Todo perfil nuevo empieza como Oyente
     INSERT INTO usuario_rol (id_usuario, id_rol) VALUES (v_id_usuario, 3);   -- 3 = Oyente
 
-    -- Registrar el dispositivo: aqui se dispara trg_control_registro
-    INSERT INTO registro_dispositivo (id_usuario, direccion_ip, huella_hash, tipo_dispositivo)
-    VALUES (v_id_usuario, p_ip, p_huella, p_dispositivo);
+    -- Identificador único del dispositivo: se genera solo (o se reutiliza si ya existe)
+    v_id_dispositivo := fn_obtener_dispositivo(p_huella, p_dispositivo);
+
+    -- Registrar qué cuenta usa qué dispositivo: aquí se dispara trg_control_registro
+    INSERT INTO registro_dispositivo (id_usuario, id_dispositivo, direccion_ip)
+    VALUES (v_id_usuario, v_id_dispositivo, p_ip);
 
     RAISE NOTICE 'Perfil % creado para %', v_id_usuario, p_email;
 END;
@@ -207,7 +257,7 @@ BEGIN
     INSERT INTO contrato (id_artista, fecha_inicio, porcentaje_regalia)
     VALUES (p_id_usuario, CURRENT_DATE, p_porcentaje);
 
-    RAISE NOTICE 'El usuario % ahora es artista con % %% de regalias', p_id_usuario, p_porcentaje;
+    RAISE NOTICE 'El usuario % ahora es artista con % %% de regalías', p_id_usuario, p_porcentaje;
 END;
 $$;
 
@@ -217,7 +267,7 @@ CREATE OR REPLACE PROCEDURE sp_cierre_mensual(p_periodo DATE)
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    v_inicio     DATE := DATE_TRUNC('month', p_periodo);   -- dia 1 del mes
+    v_inicio     DATE := DATE_TRUNC('month', p_periodo);   -- día 1 del mes
     v_ingresos   DECIMAL(12,2);
     v_activos    INT;
     v_id_cierre  INT;
@@ -231,7 +281,7 @@ BEGIN
      WHERE p.estado = 'Aprobado'
        AND DATE_TRUNC('month', p.fecha_pago) = v_inicio;
 
-    -- 2) Registrar el cierre (si el mes ya se cerro, el UNIQUE lo impide)
+    -- 2) Registrar el cierre (si el mes ya se cerró, el UNIQUE lo impide)
     INSERT INTO cierre_mensual (periodo, total_suscriptores_activos, ingresos_totales)
     VALUES (v_inicio, v_activos, v_ingresos)
     RETURNING id_cierre INTO v_id_cierre;
@@ -243,7 +293,7 @@ BEGIN
       FROM contrato
      WHERE estado = 'Vigente';
 
-    -- 4) Guardar el total de regalias del mes
+    -- 4) Guardar el total de regalías del mes
     UPDATE cierre_mensual
        SET total_regalias = (SELECT SUM(monto) FROM orden_pago WHERE id_cierre = v_id_cierre)
      WHERE id_cierre = v_id_cierre;
@@ -253,9 +303,11 @@ END;
 $$;
 
 
+-- =====================================================================
 -- 4. CONSULTAS DE NEGOCIO (para interpretar resultados)
+-- =====================================================================
 
--- 4.1 Que plan genera mas ingresos?
+-- 4.1 ¿Qué plan genera más ingresos?
 CREATE OR REPLACE VIEW v_ingresos_por_plan AS
 SELECT pl.nombre AS plan,
        COUNT(p.id_pago) AS pagos_aprobados,
@@ -266,7 +318,7 @@ SELECT pl.nombre AS plan,
  WHERE p.estado = 'Aprobado'
  GROUP BY pl.nombre;
 
--- 4.2 Cuanto cobra cada artista y con que porcentaje?
+-- 4.2 ¿Cuánto cobra cada artista y con qué porcentaje?
 CREATE OR REPLACE VIEW v_regalias_por_artista AS
 SELECT a.nombre_artistico,
        c.porcentaje_regalia,
@@ -276,32 +328,49 @@ SELECT a.nombre_artistico,
   LEFT JOIN orden_pago o ON o.id_artista = a.id_artista
  GROUP BY a.nombre_artistico, c.porcentaje_regalia;
 
--- 4.3 Que porcentaje de pagos falla? (riesgo de perder suscriptores)
+-- 4.3 ¿Qué porcentaje de pagos falla? (riesgo de perder suscriptores)
 CREATE OR REPLACE VIEW v_tasa_pagos_fallidos AS
 SELECT COUNT(*) AS total_pagos,
        COUNT(*) FILTER (WHERE estado = 'Fallido') AS fallidos,
        ROUND(100.0 * COUNT(*) FILTER (WHERE estado = 'Fallido') / COUNT(*), 1) AS porcentaje_fallidos
   FROM pago;
 
--- 4.4 Que registros de cuentas son sospechosos?
+-- 4.4 ¿Qué registros de cuentas son sospechosos?
 CREATE OR REPLACE VIEW v_registros_con_alerta AS
-SELECT r.id_usuario, u.nombre, r.direccion_ip, r.tipo_dispositivo, r.motivo_alerta
+SELECT r.id_usuario, u.nombre, r.direccion_ip, r.id_dispositivo, d.tipo_dispositivo, r.motivo_alerta
   FROM registro_dispositivo r
-  JOIN usuario u ON u.id_usuario = r.id_usuario
+  JOIN usuario u     ON u.id_usuario = r.id_usuario
+  JOIN dispositivo d ON d.id_dispositivo = r.id_dispositivo
  WHERE r.alerta = TRUE;
 
+-- 4.5 ¿Cuántas cuentas tiene cada dispositivo? (los compartidos aparecen primero)
+CREATE OR REPLACE VIEW v_cuentas_por_dispositivo AS
+SELECT d.id_dispositivo,
+       d.tipo_dispositivo,
+       d.bloqueado,
+       COUNT(r.id_usuario)                          AS cuentas,
+       STRING_AGG(u.nombre, ', ' ORDER BY u.nombre) AS usuarios,
+       d.ultima_vez
+  FROM dispositivo d
+  LEFT JOIN registro_dispositivo r ON r.id_dispositivo = d.id_dispositivo
+  LEFT JOIN usuario u              ON u.id_usuario = r.id_usuario
+ GROUP BY d.id_dispositivo
+ ORDER BY cuentas DESC, d.id_dispositivo;
 
--- 5. DEMOSTRACION EN VIVO (ejecutar por partes, en orden)
+
+-- =====================================================================
+-- 5. DEMOSTRACIÓN EN VIVO (ejecutar por partes, en orden)
+-- =====================================================================
 
 -- PASO 1. Funciones: se usan dentro de un SELECT
 SELECT fn_calcular_regalia(80, 5)        AS regalia_5_por_ciento,   -- 4.00
        fn_ingresos_del_mes('2026-10-01') AS ingresos_octubre;       -- 80.00
 
 -- PASO 2. Procedimiento: Ana (usuario 5) se convierte en artista con 2,5 %
-CALL sp_convertir_en_artista(5, 'Ana Flores Acustico', 'BNB', '2050011223', 2.50);
+CALL sp_convertir_en_artista(5, 'Ana Flores Acústico', 'BNB', '2050011223', 2.50);
 SELECT * FROM artista WHERE id_artista = 5;          -- mismo ID que como oyente
 
--- PASO 3. Trigger de pago fallido: llega un pago fallido de Carla (suscripcion 2)
+-- PASO 3. Trigger de pago fallido: llega un pago fallido de Carla (suscripción 2)
 INSERT INTO pago (id_suscripcion, nro_comprobante, fecha_pago, monto, metodo_pago, estado)
 VALUES (2, 'CMP-0004', '2026-10-31 23:50', 15.00, 'Tarjeta', 'Fallido');
 
@@ -314,11 +383,20 @@ CALL sp_registrar_usuario('Marco', 'Mamani', 'marco.mamani@mail.com', 'hash_007'
                           '+59174567890', '181.115.4.20', 'huella_marco_cel', 'Android');
 SELECT * FROM v_registros_con_alerta;
 
--- 4b) Pedro usa el celular de Luis: es la 2.a cuenta de ese dispositivo, se permite
+-- El celular de Marco recibió su propio identificador y su huella quedó como hash:
+SELECT r.id_usuario, d.id_dispositivo, d.huella_hash, LENGTH(d.huella_hash) AS caracteres
+  FROM registro_dispositivo r
+  JOIN dispositivo d ON d.id_dispositivo = r.id_dispositivo
+ WHERE r.id_usuario = 8;
+
+-- 4b) Pedro usa el celular de Luis: es la 2.ª cuenta de ese dispositivo, se permite
 CALL sp_registrar_usuario('Pedro', 'Mamani', 'pedro.mamani@mail.com', 'hash_008', 1,
                           '+59175678901', '45.12.1.1', 'huella_luis_cel', 'Android');
 
--- 4c) Numero repetido: el numero de Luis ya tiene perfil -> ERROR (descomentar)
+-- El celular de Luis (dispositivo 2) ahora tiene 2 cuentas: Luis y Pedro
+SELECT * FROM v_cuentas_por_dispositivo;
+
+-- 4c) Número repetido: el número de Luis ya tiene perfil -> ERROR (descomentar)
 -- CALL sp_registrar_usuario('Luis', 'Falso', 'luis.falso@mail.com', 'x', 1,
 --                           '+59171234567', '45.12.1.2', 'huella_nueva', 'Web');
 
@@ -326,6 +404,11 @@ CALL sp_registrar_usuario('Pedro', 'Mamani', 'pedro.mamani@mail.com', 'hash_008'
 -- CALL sp_registrar_usuario('Rosa', 'Mamani', 'rosa.mamani@mail.com', 'x', 1,
 --                           '+59176789012', '45.12.1.3', 'huella_luis_cel', 'Android');
 -- SELECT * FROM usuario WHERE email = 'rosa.mamani@mail.com';   -- 0 filas
+
+-- 4e) El administrador BLOQUEA el dispositivo de Ana (5): nadie más puede registrarse desde él
+-- UPDATE dispositivo SET bloqueado = TRUE WHERE id_dispositivo = 5;
+-- CALL sp_registrar_usuario('Luz', 'Flores', 'luz.flores@mail.com', 'x', 3,
+--                           '+5491100000000', '186.27.140.3', 'huella_ana_pc', 'Web');   -- ERROR
 
 -- PASO 5. Procedimiento de cierre mensual de octubre
 CALL sp_cierre_mensual('2026-10-01');
