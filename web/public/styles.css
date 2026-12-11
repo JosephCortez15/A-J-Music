@@ -107,6 +107,15 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 pre.json { background: #0b111e; border: 1px solid var(--borde); border-radius: 8px; padding: 12px; font-size: 12px; max-height: 340px; overflow: auto; color: #cfe3ff; }
 .segmento { border-top: 4px solid var(--acento); }
 
+/* ---------- Ayuda ---------- */
+.faq { display: grid; gap: 8px; }
+.faq details { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 12px 16px; }
+.faq summary { cursor: pointer; font-weight: 600; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.faq details p { margin: 10px 0 0; color: var(--tenue); }
+.faq details[open] { border-color: var(--acento); }
+table.permisos .mio { background: rgba(224,120,47,.16); font-weight: 600; }
+.dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+
 /* ---------- Reproductor ---------- */
 #reproductor { position: fixed; left: 230px; right: 0; bottom: 0; background: #0b111e; border-top: 1px solid var(--borde); display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 16px; align-items: center; padding: 12px 24px; }
 #rep-titulo { font-weight: 600; }
@@ -174,5 +183,6 @@ body.con-panel #reproductor { z-index: 7; }
   .portada.grande { width: min(100%, 240px); margin: 14px auto; }
   body.con-panel main { padding-right: 16px; }
   .formulario.dos { grid-template-columns: 1fr; }
+  .dos-col { grid-template-columns: 1fr; }
   .barra { grid-template-columns: 100px 1fr 70px; }
 }

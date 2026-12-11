@@ -363,7 +363,49 @@ app.post('/api/artista/contenido', auth('Artista'), ruta(async (req) => {
 // ---------------------------------------------------------------------
 // 5. ADMINISTRACIÓN: OLTP
 // ---------------------------------------------------------------------
+// ---------------------------------------------------------------------
+// AYUDA Y SOPORTE: reportes de problemas guardados en MongoDB (colección soporte)
+// Se puede reportar sin iniciar sesión (por ejemplo, si no puede entrar).
+// ---------------------------------------------------------------------
+const TEMAS_SOPORTE = ['Cuenta y acceso', 'Pagos y suscripción', 'Reproducción y letras', 'Playlists', 'Artistas y regalías', 'Otro'];
+app.post('/api/soporte', ruta(async (req) => {
+  const b = req.body || {};
+  const tema = TEMAS_SOPORTE.includes(b.tema) ? b.tema : 'Otro';
+  const mensaje = String(b.mensaje || '').trim().slice(0, 1500);
+  let email = String(b.email || '').trim().toLowerCase().slice(0, 120);
+  if (mensaje.length < 10) throw falla(400, 'Cuéntenos el problema con un poco más de detalle (mínimo 10 caracteres).');
+  const ticket = { _id: 'TCK-' + Date.now().toString(36).toUpperCase(), tema, mensaje, estado: 'Abierto', fecha: new Date(),
+    navegador: String(req.headers['user-agent'] || '').slice(0, 200) };
+  // Si tiene la sesión abierta, se guarda quién es (el usuario vive en PostgreSQL; aquí solo su id)
+  const token = (req.headers.authorization || '').replace('Bearer ', '');
+  const s = sesiones.get(token);
+  if (s) {
+    const u = await usuarioActual(s.id_usuario);
+    if (u) { Object.assign(ticket, { id_usuario: u.id_usuario, nombre: u.nombre + ' ' + u.apellido, tipo_cuenta: u.tipo_cuenta }); email = email || u.email; }
+  }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw falla(400, 'Escriba un correo válido para poder responderle.');
+  ticket.email = email;
+  const db = await mongo();
+  await db.collection('soporte').insertOne(ticket);
+  return { ok: true, ticket: ticket._id };
+}));
+app.get('/api/soporte/temas', (req, res) => res.json(TEMAS_SOPORTE));
+
 const admin = auth('Administrador');
+
+app.get('/api/admin/soporte', admin, ruta(async () => {
+  const db = await mongo();
+  const tickets = await db.collection('soporte').find({}).sort({ fecha: -1 }).limit(100).toArray();
+  const porTema = await db.collection('soporte').aggregate([{ $group: { _id: '$tema', total: { $sum: 1 }, abiertos: { $sum: { $cond: [{ $eq: ['$estado', 'Abierto'] }, 1, 0] } } } }, { $sort: { total: -1 } }]).toArray();
+  return { tickets, porTema };
+}));
+app.post('/api/admin/soporte/:id/estado', admin, ruta(async (req) => {
+  const estado = req.body?.estado === 'Abierto' ? 'Abierto' : 'Resuelto';
+  const db = await mongo();
+  const r = await db.collection('soporte').updateOne({ _id: req.params.id }, { $set: { estado, atendido_por: req.usuario.id_usuario, fecha_estado: new Date() } });
+  if (!r.matchedCount) throw falla(404, 'Reporte no encontrado.');
+  return { ok: true };
+}));
 
 app.get('/api/admin/oltp', admin, ruta(async () => ({
   usuarios: await sql('SELECT id_usuario, nombre, apellido, email, tipo_cuenta, estado, pais, roles, plan_activo FROM v_usuarios_web ORDER BY id_usuario'),

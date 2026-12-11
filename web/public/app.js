@@ -102,7 +102,7 @@ async function pantallaLogin() {
         <label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label>
         <button>Entrar</button>
       </form>
-      <p>¿No tienes cuenta? <a href="#/registro">Regístrate</a></p>
+      <p>¿No tienes cuenta? <a href="#/registro">Regístrate</a> · <a href="#/ayuda">¿Problemas para entrar? Ayuda</a></p>
     </div>
     <div class="tarjeta" style="margin-top:14px">
       <h3>Cuentas de demostración</h3>
@@ -593,7 +593,7 @@ async function pantallaAdmin() {
     <p class="tenue">Las tres etapas del proyecto en un solo lugar.</p>
     <div class="pestanas">
       <button data-p="oltp">1 · Transaccional (OLTP)</button><button data-p="dw">2 · Data Warehouse</button>
-      <button data-p="nosql">3 · NoSQL (MongoDB)</button><button data-p="segmentos">4 · Segmentos (Weka / K-means)</button>
+      <button data-p="nosql">3 · NoSQL (MongoDB)</button><button data-p="segmentos">4 · Segmentos (Weka / K-means)</button><button data-p="soporte">Soporte</button>
     </div><div id="admin-contenido"><p class="tenue">Cargando…</p></div>`;
   $$('.pestanas button').forEach((b) => {
     b.classList.toggle('activo', b.dataset.p === pestanaAdmin);
@@ -605,6 +605,7 @@ async function pantallaAdmin() {
     if (pestanaAdmin === 'dw') await adminDw(caja);
     if (pestanaAdmin === 'nosql') await adminNosql(caja);
     if (pestanaAdmin === 'segmentos') await adminSegmentos(caja);
+    if (pestanaAdmin === 'soporte') await adminSoporte(caja);
   } catch (err) { caja.innerHTML = `<p class="tenue">${e(err.message)}</p>`; }
 }
 
@@ -751,6 +752,121 @@ async function adminSegmentos(caja) {
   $('#k').onchange = () => { sessionStorage.setItem('k', $('#k').value); pantallaAdmin(); };
 }
 
+// ---------- Ayuda y soporte ----------
+const PREGUNTAS = [
+  ['Cuenta y acceso', '¿Olvidé mi contraseña, qué hago?', 'Envíe un reporte desde el formulario de esta página con el tema «Cuenta y acceso» y el correo de su cuenta. Soporte le responde a ese correo.'],
+  ['Cuenta y acceso', '¿Por qué no puedo crear otra cuenta desde mi celular?', 'Cada dispositivo admite hasta 2 cuentas y cada número de celular un solo perfil. Así se evitan las cuentas falsas.'],
+  ['Cuenta y acceso', '¿Por qué me devuelve al inicio de sesión?', 'Su sesión venció (por ejemplo, porque el servidor se reinició). Vuelva a entrar con su correo y contraseña.'],
+  ['Pagos y suscripción', '¿Cómo me paso a Premium?', 'En Mi cuenta → Planes elija el método de pago (QR, tarjeta o transferencia) y pulse Suscribirme. El cambio es inmediato.'],
+  ['Pagos y suscripción', '¿Por qué mi cuenta volvió a Free?', 'El cobro de la renovación falló. Su cuenta y sus playlists se mantienen; revise Mi cuenta → Historial y vuelva a suscribirse.'],
+  ['Reproducción y letras', '¿Por qué no suena la música?', 'Revise el volumen del equipo y el del reproductor. Si dice «sin audio · simulado», ese contenido (por ejemplo, un podcast) no tiene archivo de audio.'],
+  ['Reproducción y letras', '¿Por qué no veo la letra?', 'La letra sincronizada es de Premium. Con Free el panel derecho la muestra con candado.'],
+  ['Reproducción y letras', '¿Por qué no puedo saltar más canciones?', 'Con Free puede saltar 6 canciones por hora. Espere un rato o pásese a Premium para saltar sin límite.'],
+  ['Playlists', '¿Por qué no puedo crear otra playlist?', 'Con Free puede tener hasta 3 playlists. Elimine una o pásese a Premium.'],
+  ['Artistas y regalías', '¿Cómo se calcula lo que cobra un artista?', 'Ingresos del mes × su porcentaje de contrato. Ejemplo: 80 Bs × 5 % = 4 Bs. Se calcula en el cierre mensual.'],
+  ['Artistas y regalías', '¿Cómo me vuelvo artista?', 'El administrador convierte una cuenta de oyente en artista con su contrato de regalías. Envíe un reporte con el tema «Artistas y regalías».'],
+];
+const PROBLEMAS = [
+  ['La página tarda casi un minuto en abrir', 'El servidor gratis se apaga tras 15 minutos sin uso. Espere y recargue; luego responde normal.'],
+  ['«Correo o contraseña incorrectos»', 'Revise mayúsculas y espacios. Las cuentas de demostración usan demo123.'],
+  ['En el inicio dice «sin conexión»', 'Una base de datos no responde. Espere un minuto y recargue; si sigue, repórtelo.'],
+  ['No aparece el menú de artista o de administración', 'Su cuenta no tiene ese perfil.'],
+  ['La letra no avanza', 'Pulse ❚❚ y ▶ de nuevo, o recargue la página con Ctrl + F5.'],
+];
+const PERMISOS = [
+  ['Escuchar y buscar', 'Sí', 'Sí', 'Sí', 'Sí'],
+  ['Saltar canciones', '6 por hora', 'Sin límite', 'Según su plan', 'Según su plan'],
+  ['Playlists', 'Hasta 3', 'Sin límite', 'Según su plan', 'Según su plan'],
+  ['Letra sincronizada', 'No', 'Sí', 'Según su plan', 'Según su plan'],
+  ['Publicar contenido y ver regalías', 'No', 'No', 'Sí', 'No'],
+  ['Cobros, cierres, dispositivos, ETL, indicadores y soporte', 'No', 'No', 'No', 'Sí'],
+];
+
+async function pantallaAyuda() {
+  const temas = await fetch('/api/soporte/temas').then((r) => r.json()).catch(() => ['Otro']);
+  const perfil = !sesion.token ? -1 : tiene('Administrador') ? 3 : tiene('Artista') ? 2 : esPremium() ? 1 : 0;
+  vista.innerHTML = `
+    ${sesion.token ? '' : '<p><a href="#/login">← Volver a iniciar sesión</a></p>'}
+    <h1>Ayuda</h1>
+    <p class="tenue">Respuestas rápidas, qué puede hacer cada perfil y cómo contactar a soporte.</p>
+    <input id="ayuda-buscar" placeholder="Buscar en la ayuda: contraseña, letra, playlist, pago…" style="width:100%;max-width:560px">
+
+    <h2>Preguntas frecuentes</h2>
+    <div id="faq" class="faq">${PREGUNTAS.map(([t, p, r]) => `<details data-texto="${e((t + ' ' + p + ' ' + r).toLowerCase())}"><summary><span class="etiqueta">${e(t)}</span> ${e(p)}</summary><p>${e(r)}</p></details>`).join('')}</div>
+    <p id="faq-vacio" class="tenue" hidden>No encontramos esa pregunta. Use el formulario de abajo y le respondemos.</p>
+
+    <h2>Problemas comunes</h2>
+    <div class="tabla"><table><tr><th>Problema</th><th>Qué hacer</th></tr>
+      ${PROBLEMAS.map(([a, b]) => `<tr data-texto="${e((a + ' ' + b).toLowerCase())}"><td>${e(a)}</td><td>${e(b)}</td></tr>`).join('')}</table></div>
+
+    <h2>Qué puede hacer cada perfil</h2>
+    ${perfil >= 0 ? '<p class="tenue">Su perfil está resaltado.</p>' : ''}
+    <div class="tabla"><table class="permisos"><tr><th>Acción</th>${['Free', 'Premium', 'Artista', 'Administrador'].map((x, i) => `<th class="${i === perfil ? 'mio' : ''}">${x}</th>`).join('')}</tr>
+      ${PERMISOS.map((f) => `<tr><td>${e(f[0])}</td>${f.slice(1).map((v, i) => `<td class="${i === perfil ? 'mio' : ''}">${e(v)}</td>`).join('')}</tr>`).join('')}</table></div>
+
+    <div class="dos-col" style="margin-top:28px">
+      <div class="tarjeta">
+        <h3>Contacto de soporte</h3>
+        <div class="creditos" style="gap:8px">
+          <div><span>Correo:</span> <a href="mailto:soporte@ajmusic.bo">soporte@ajmusic.bo</a></div>
+          <div><span>Horario:</span> lunes a viernes, 9:00 a 18:00 (hora de Bolivia)</div>
+          <div><span>Responsables:</span> Joseph Cortez Chura y Alan Ticona Ramos</div>
+          <div><span>Errores del sistema:</span> <a href="https://github.com/JosephCortez15/A-J-Music/issues" target="_blank" rel="noopener">GitHub → Issues</a></div>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h3>Reportar un problema</h3>
+        <form id="f-soporte" class="formulario">
+          <label>Tema<select name="tema">${temas.map((t) => `<option>${e(t)}</option>`).join('')}</select></label>
+          <label>Correo para responderle<input name="email" type="email" ${sesion.usuario?.email ? `value="${e(sesion.usuario.email)}"` : ''} required></label>
+          <label>¿Qué pasó?<textarea name="mensaje" required minlength="10" placeholder="Ejemplo: al pulsar Suscribirme con QR aparece un error"></textarea></label>
+          <button>Enviar reporte</button>
+        </form>
+        <div id="soporte-ok"></div>
+      </div>
+    </div>`;
+  $('#ayuda-buscar').oninput = (ev) => {
+    const q = ev.target.value.trim().toLowerCase();
+    let visibles = 0;
+    $$('#faq details').forEach((d) => { const ok = !q || d.dataset.texto.includes(q); d.hidden = !ok; d.open = !!q && ok; visibles += ok; });
+    $$('tr[data-texto]').forEach((tr) => { tr.hidden = !!q && !tr.dataset.texto.includes(q); });
+    $('#faq-vacio').hidden = visibles > 0;
+  };
+  $('#f-soporte').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const datos = Object.fromEntries(new FormData(ev.target));
+    try {
+      const r = await api('/soporte', { body: datos });
+      ev.target.reset();
+      if (sesion.usuario?.email) ev.target.email.value = sesion.usuario.email;
+      $('#soporte-ok').innerHTML = `<p class="etiqueta ok" style="margin-top:12px">Reporte enviado · número ${e(r.ticket)}</p><p class="tenue" style="font-size:13px">Guárdelo por si necesita consultar su caso.</p>`;
+    } catch (err) { aviso(err.message, 'error'); }
+  };
+}
+
+async function adminSoporte(caja) {
+  const d = await api('/admin/soporte');
+  const abiertos = d.tickets.filter((t) => t.estado === 'Abierto').length;
+  caja.innerHTML = `
+    <p class="tenue">Reportes enviados desde la pantalla Ayuda. Se guardan en MongoDB, colección <code>soporte</code> (un documento por reporte).</p>
+    <div class="kpis">
+      <div class="tarjeta kpi"><div class="valor">${num(d.tickets.length)}</div><div class="nombre">reportes</div></div>
+      <div class="tarjeta kpi"><div class="valor">${num(abiertos)}</div><div class="nombre">abiertos</div></div>
+      ${d.porTema.slice(0, 2).map((t) => `<div class="tarjeta kpi"><div class="valor">${num(t.total)}</div><div class="nombre">${e(t._id)}</div></div>`).join('')}
+    </div>
+    ${d.tickets.length ? `<div class="tabla" style="margin-top:16px"><table><tr><th>N.º</th><th>Fecha</th><th>Tema</th><th>Quién</th><th>Mensaje</th><th>Estado</th><th></th></tr>
+      ${d.tickets.map((t) => `<tr><td><code>${e(t._id)}</code></td><td>${fecha(t.fecha)}</td><td>${e(t.tema)}</td>
+        <td>${t.nombre ? e(t.nombre) + '<br>' : ''}<span class="tenue">${e(t.email)}</span>${t.tipo_cuenta ? ' · ' + e(t.tipo_cuenta) : ''}</td>
+        <td style="max-width:340px">${e(t.mensaje)}</td>
+        <td><span class="etiqueta ${t.estado === 'Abierto' ? 'mal' : 'ok'}">${e(t.estado)}</span></td>
+        <td><button class="chico secundario" data-ticket="${e(t._id)}" data-estado="${t.estado === 'Abierto' ? 'Resuelto' : 'Abierto'}">${t.estado === 'Abierto' ? 'Marcar resuelto' : 'Reabrir'}</button></td></tr>`).join('')}
+      </table></div>` : '<p class="tenue">Todavía no hay reportes. Pruebe enviando uno desde Ayuda.</p>'}`;
+  $$('[data-ticket]', caja).forEach((b) => b.onclick = async () => {
+    try { await api('/admin/soporte/' + encodeURIComponent(b.dataset.ticket) + '/estado', { body: { estado: b.dataset.estado } }); adminSoporte(caja); }
+    catch (err) { aviso(err.message, 'error'); }
+  });
+}
+
 // =====================================================================
 //  NAVEGACIÓN
 // =====================================================================
@@ -766,11 +882,11 @@ function pintarMenu() {
 
 const rutas = {
   login: pantallaLogin, registro: pantallaRegistro, explorar: pantallaExplorar, 'para-ti': pantallaParaTi,
-  playlists: pantallaPlaylists, cuenta: pantallaCuenta, artista: pantallaArtista, admin: pantallaAdmin,
+  playlists: pantallaPlaylists, cuenta: pantallaCuenta, artista: pantallaArtista, admin: pantallaAdmin, ayuda: pantallaAyuda,
 };
 function navegar() {
   let r = location.hash.replace('#/', '') || 'explorar';
-  if (!sesion.token && !['login', 'registro'].includes(r)) r = 'login';
+  if (!sesion.token && !['login', 'registro', 'ayuda'].includes(r)) r = 'login';
   if (sesion.token && ['login', 'registro'].includes(r)) r = 'explorar';
   if (r === 'admin' && !tiene('Administrador')) r = 'explorar';
   if (r === 'artista' && !tiene('Artista')) r = 'explorar';
