@@ -1,0 +1,43 @@
+// =====================================================================
+//  A&J Music - Medidas DAX para Power BI
+//  Pegar cada una en: Inicio > Nueva medida (en la tabla indicada).
+//  Los nombres de tabla son los que pone Power BI al importar las vistas
+//  del esquema oro (por ejemplo, "oro v_bi_cubo_pagos").
+// =====================================================================
+
+// --- Tabla: oro v_bi_cubo_pagos ---
+Ingresos (Bs) = SUM ( 'oro v_bi_cubo_pagos'[ingreso_real_bs] )
+
+Pagos intentados = COUNTROWS ( 'oro v_bi_cubo_pagos' )
+
+Pagos fallidos = SUM ( 'oro v_bi_cubo_pagos'[es_fallido] )
+
+Tasa de fallo % = DIVIDE ( [Pagos fallidos], [Pagos intentados] ) * 100
+
+// --- Tabla: oro v_kpi_rentabilidad_mensual ---
+Regalías (Bs) = SUM ( 'oro v_kpi_rentabilidad_mensual'[total_regalias_artistas_bs] )
+
+Utilidad neta (Bs) = SUM ( 'oro v_kpi_rentabilidad_mensual'[utilidad_neta_ajmusic_bs] )
+
+Margen % =
+DIVIDE (
+    SUM ( 'oro v_kpi_rentabilidad_mensual'[utilidad_neta_ajmusic_bs] ),
+    SUM ( 'oro v_kpi_rentabilidad_mensual'[ingresos_brutos_bs] )
+) * 100
+
+// --- Tabla: oro v_kpi_churn_mensual ---
+Churn % =
+DIVIDE (
+    SUM ( 'oro v_kpi_churn_mensual'[bajas_a_free] ),
+    SUM ( 'oro v_kpi_churn_mensual'[suscriptores_que_pagaron] )
+) * 100
+
+// --- Tabla: oro v_kpi_ingresos_por_pais ---
+Conversión a pago % =
+DIVIDE (
+    SUM ( 'oro v_kpi_ingresos_por_pais'[usuarios_que_pagan] ),
+    SUM ( 'oro v_kpi_ingresos_por_pais'[usuarios] )
+) * 100
+
+// --- Tabla: generos_rentables (CSV de MongoDB, npm run powerbi) ---
+Ingreso por género (Bs) = SUM ( generos_rentables[ingreso_atribuido_bs] )

@@ -1,0 +1,689 @@
+[
+ {
+  "_id": "trk_001",
+  "tipo": "cancion",
+  "titulo": "Amanecer en el Illimani",
+  "id_artista": 6,
+  "artista": "Jorge C. y Los Andinos",
+  "duracion_seg": 214,
+  "generos": [
+   "Folklore",
+   "Andino"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Raíces de altura",
+   "pista": 1
+  },
+  "colaboradores": [
+   {
+    "nombre": "Jorge Condori",
+    "rol": "charango"
+   },
+   {
+    "nombre": "Hilda Mamani",
+    "rol": "voz"
+   }
+  ],
+  "letra": {
+   "sincronizada": true,
+   "idioma": "es",
+   "lineas": [
+    {
+     "t": 0,
+     "texto": "Sale el sol sobre el Illimani"
+    },
+    {
+     "t": 8,
+     "texto": "y la quena empieza a cantar"
+    },
+    {
+     "t": 16,
+     "texto": "bailamos en la plaza vieja"
+    },
+    {
+     "t": 24,
+     "texto": "hasta que vuelva a amanecer"
+    }
+   ]
+  },
+  "instrumentos": [
+   "charango",
+   "quena",
+   "bombo"
+  ]
+ },
+ {
+  "_id": "trk_002",
+  "tipo": "cancion",
+  "titulo": "Morenada del Gran Poder",
+  "id_artista": 6,
+  "artista": "Jorge C. y Los Andinos",
+  "duracion_seg": 256,
+  "generos": [
+   "Folklore",
+   "Morenada"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Raíces de altura",
+   "pista": 2
+  },
+  "colaboradores": [
+   {
+    "nombre": "Banda Pagador",
+    "rol": "bronces"
+   }
+  ],
+  "festividad": "Gran Poder"
+ },
+ {
+  "_id": "trk_003",
+  "tipo": "cancion",
+  "titulo": "Cumbia del Titicaca",
+  "id_artista": 6,
+  "artista": "Jorge C. y Los Andinos",
+  "duracion_seg": 198,
+  "generos": [
+   "Cumbia",
+   "Andino"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Raíces de altura",
+   "pista": 3
+  }
+ },
+ {
+  "_id": "trk_004",
+  "tipo": "cancion",
+  "titulo": "Caporal de mi tierra",
+  "id_artista": 6,
+  "artista": "Jorge C. y Los Andinos",
+  "duracion_seg": 231,
+  "generos": [
+   "Folklore",
+   "Caporal"
+  ],
+  "fecha_lanzamiento": "2025",
+  "colaboradores": [
+   {
+    "nombre": "Los Kjarkitas",
+    "rol": "coros"
+   },
+   {
+    "nombre": "Jorge Condori",
+    "rol": "charango"
+   }
+  ]
+ },
+ {
+  "_id": "trk_005",
+  "tipo": "cancion",
+  "titulo": "Saya del Yungas",
+  "id_artista": 6,
+  "artista": "Jorge C. y Los Andinos",
+  "duracion_seg": 245,
+  "generos": [
+   "Folklore",
+   "Saya"
+  ],
+  "fecha_lanzamiento": "2025"
+ },
+ {
+  "_id": "trk_006",
+  "tipo": "cancion",
+  "titulo": "Cumbia pa' la fiesta",
+  "id_artista": 6,
+  "artista": "Jorge C. y Los Andinos",
+  "duracion_seg": 187,
+  "generos": [
+   "Cumbia"
+  ],
+  "fecha_lanzamiento": "2026"
+ },
+ {
+  "_id": "trk_007",
+  "tipo": "cancion",
+  "titulo": "Minibús de las seis",
+  "id_artista": 7,
+  "artista": "Vale Indie",
+  "duracion_seg": 203,
+  "generos": [
+   "Indie",
+   "Pop"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Ciudad de altura",
+   "pista": 1
+  },
+  "letra": {
+   "sincronizada": true,
+   "idioma": "es",
+   "lineas": [
+    {
+     "t": 0,
+     "texto": "Escribo canciones en el minibús"
+    },
+    {
+     "t": 9,
+     "texto": "con la ciudad de fondo"
+    },
+    {
+     "t": 18,
+     "texto": "cada parada es un verso"
+    },
+    {
+     "t": 27,
+     "texto": "cada curva un acorde nuevo"
+    }
+   ]
+  }
+ },
+ {
+  "_id": "trk_008",
+  "tipo": "cancion",
+  "titulo": "Teleférico rojo",
+  "id_artista": 7,
+  "artista": "Vale Indie",
+  "duracion_seg": 189,
+  "generos": [
+   "Indie"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Ciudad de altura",
+   "pista": 2
+  },
+  "colaboradores": [
+   {
+    "nombre": "Vale Indie",
+    "rol": "voz"
+   },
+   {
+    "nombre": "Mateo Ríos",
+    "rol": "producción"
+   }
+  ]
+ },
+ {
+  "_id": "trk_009",
+  "tipo": "cancion",
+  "titulo": "Postales de Sopocachi",
+  "id_artista": 7,
+  "artista": "Vale Indie",
+  "duracion_seg": 221,
+  "generos": [
+   "Indie",
+   "Pop"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Ciudad de altura",
+   "pista": 3
+  }
+ },
+ {
+  "_id": "trk_010",
+  "tipo": "cancion",
+  "titulo": "Domingo en el Prado",
+  "id_artista": 7,
+  "artista": "Vale Indie",
+  "duracion_seg": 176,
+  "generos": [
+   "Pop"
+  ],
+  "fecha_lanzamiento": "2025"
+ },
+ {
+  "_id": "trk_011",
+  "tipo": "cancion",
+  "titulo": "Neblina",
+  "id_artista": 7,
+  "artista": "Vale Indie",
+  "duracion_seg": 240,
+  "generos": [
+   "Indie",
+   "Alternativo"
+  ],
+  "fecha_lanzamiento": "2025",
+  "version": "en vivo",
+  "lugar": "Teatro Municipal"
+ },
+ {
+  "_id": "trk_012",
+  "tipo": "cancion",
+  "titulo": "Lluvia en la ventana",
+  "id_artista": 5,
+  "artista": "Ana Flores Acústico",
+  "duracion_seg": 232,
+  "generos": [
+   "Acústico",
+   "Folk"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Cuerdas",
+   "pista": 1
+  },
+  "letra": {
+   "sincronizada": true,
+   "idioma": "es",
+   "lineas": [
+    {
+     "t": 0,
+     "texto": "Guitarra y voz en la ventana"
+    },
+    {
+     "t": 10,
+     "texto": "la lluvia marca el compás"
+    },
+    {
+     "t": 20,
+     "texto": "no hace falta decir nada"
+    },
+    {
+     "t": 30,
+     "texto": "si la canción lo dice más"
+    }
+   ]
+  }
+ },
+ {
+  "_id": "trk_013",
+  "tipo": "cancion",
+  "titulo": "Café de la tarde",
+  "id_artista": 5,
+  "artista": "Ana Flores Acústico",
+  "duracion_seg": 198,
+  "generos": [
+   "Acústico"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Cuerdas",
+   "pista": 2
+  }
+ },
+ {
+  "_id": "trk_014",
+  "tipo": "cancion",
+  "titulo": "Valle de la Luna",
+  "id_artista": 5,
+  "artista": "Ana Flores Acústico",
+  "duracion_seg": 265,
+  "generos": [
+   "Acústico",
+   "Folk"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Cuerdas",
+   "pista": 3
+  },
+  "colaboradores": [
+   {
+    "nombre": "Ana Flores",
+    "rol": "guitarra"
+   },
+   {
+    "nombre": "Luis Arce",
+    "rol": "violín"
+   }
+  ]
+ },
+ {
+  "_id": "trk_015",
+  "tipo": "cancion",
+  "titulo": "Carta a mi abuela",
+  "id_artista": 5,
+  "artista": "Ana Flores Acústico",
+  "duracion_seg": 248,
+  "generos": [
+   "Acústico",
+   "Folk"
+  ],
+  "fecha_lanzamiento": "2025"
+ },
+ {
+  "_id": "trk_016",
+  "tipo": "cancion",
+  "titulo": "Subiendo al Alto",
+  "id_artista": 24,
+  "artista": "Los del Alto",
+  "duracion_seg": 211,
+  "generos": [
+   "Rock"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Ruido de altura",
+   "pista": 1
+  },
+  "colaboradores": [
+   {
+    "nombre": "Rodrigo Suárez",
+    "rol": "guitarra"
+   },
+   {
+    "nombre": "Bruno Medina",
+    "rol": "batería"
+   }
+  ],
+  "letra": {
+   "sincronizada": true,
+   "idioma": "es",
+   "lineas": [
+    {
+     "t": 0,
+     "texto": "Subimos al Alto con el volumen a mil"
+    },
+    {
+     "t": 7,
+     "texto": "las luces de La Paz debajo"
+    },
+    {
+     "t": 14,
+     "texto": "esta noche nadie va a dormir"
+    }
+   ]
+  }
+ },
+ {
+  "_id": "trk_017",
+  "tipo": "cancion",
+  "titulo": "Autopista nocturna",
+  "id_artista": 24,
+  "artista": "Los del Alto",
+  "duracion_seg": 236,
+  "generos": [
+   "Rock",
+   "Hard Rock"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Ruido de altura",
+   "pista": 2
+  }
+ },
+ {
+  "_id": "trk_018",
+  "tipo": "cancion",
+  "titulo": "Pajarito de fierro",
+  "id_artista": 24,
+  "artista": "Los del Alto",
+  "duracion_seg": 199,
+  "generos": [
+   "Rock",
+   "Punk"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Ruido de altura",
+   "pista": 3
+  }
+ },
+ {
+  "_id": "trk_019",
+  "tipo": "cancion",
+  "titulo": "Balada del cholet",
+  "id_artista": 24,
+  "artista": "Los del Alto",
+  "duracion_seg": 262,
+  "generos": [
+   "Rock"
+  ],
+  "fecha_lanzamiento": "2025"
+ },
+ {
+  "_id": "trk_020",
+  "tipo": "cancion",
+  "titulo": "Ceja de El Alto",
+  "id_artista": 24,
+  "artista": "Los del Alto",
+  "duracion_seg": 224,
+  "generos": [
+   "Rock",
+   "Alternativo"
+  ],
+  "fecha_lanzamiento": "2025"
+ },
+ {
+  "_id": "trk_021",
+  "tipo": "cancion",
+  "titulo": "Una vuelta más",
+  "id_artista": 34,
+  "artista": "DJ Illimani",
+  "duracion_seg": 183,
+  "generos": [
+   "Reggaetón",
+   "Urbano"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Noches de altura",
+   "pista": 1
+  },
+  "colaboradores": [
+   {
+    "nombre": "DJ Illimani",
+    "rol": "producción"
+   },
+   {
+    "nombre": "La Flaka",
+    "rol": "voz invitada"
+   }
+  ],
+  "letra": {
+   "sincronizada": true,
+   "idioma": "es",
+   "lineas": [
+    {
+     "t": 0,
+     "texto": "Las manos arriba en la pista"
+    },
+    {
+     "t": 6,
+     "texto": "el bajo golpea el pecho"
+    },
+    {
+     "t": 12,
+     "texto": "una vuelta más, una vuelta más"
+    }
+   ]
+  },
+  "bpm": 96
+ },
+ {
+  "_id": "trk_022",
+  "tipo": "cancion",
+  "titulo": "Perreo en Calacoto",
+  "id_artista": 34,
+  "artista": "DJ Illimani",
+  "duracion_seg": 176,
+  "generos": [
+   "Reggaetón",
+   "Urbano"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Noches de altura",
+   "pista": 2
+  },
+  "bpm": 94
+ },
+ {
+  "_id": "trk_023",
+  "tipo": "cancion",
+  "titulo": "Luces de neón",
+  "id_artista": 34,
+  "artista": "DJ Illimani",
+  "duracion_seg": 205,
+  "generos": [
+   "Electrónica"
+  ],
+  "fecha_lanzamiento": "2026",
+  "album": {
+   "titulo": "Noches de altura",
+   "pista": 3
+  },
+  "bpm": 124
+ },
+ {
+  "_id": "trk_024",
+  "tipo": "cancion",
+  "titulo": "After en la Zona Sur",
+  "id_artista": 34,
+  "artista": "DJ Illimani",
+  "duracion_seg": 312,
+  "generos": [
+   "Electrónica",
+   "House"
+  ],
+  "fecha_lanzamiento": "2025",
+  "bpm": 122,
+  "version": "extendida"
+ },
+ {
+  "_id": "trk_025",
+  "tipo": "cancion",
+  "titulo": "Sin frenos",
+  "id_artista": 34,
+  "artista": "DJ Illimani",
+  "duracion_seg": 190,
+  "generos": [
+   "Reggaetón"
+  ],
+  "fecha_lanzamiento": "2025",
+  "colaboradores": [
+   {
+    "nombre": "MC Andino",
+    "rol": "rap"
+   }
+  ]
+ },
+ {
+  "_id": "trk_026",
+  "tipo": "cancion",
+  "titulo": "Huayño de estrellas",
+  "id_artista": 6,
+  "artista": "Jorge C. y Los Andinos",
+  "duracion_seg": 207,
+  "generos": [
+   "Folklore",
+   "Huayño"
+  ],
+  "fecha_lanzamiento": "2024"
+ },
+ {
+  "_id": "trk_027",
+  "tipo": "cancion",
+  "titulo": "Dos lunas",
+  "id_artista": 7,
+  "artista": "Vale Indie",
+  "duracion_seg": 214,
+  "generos": [
+   "Pop"
+  ],
+  "fecha_lanzamiento": "2024"
+ },
+ {
+  "_id": "trk_028",
+  "tipo": "cancion",
+  "titulo": "Raíces",
+  "id_artista": 5,
+  "artista": "Ana Flores Acústico",
+  "duracion_seg": 226,
+  "generos": [
+   "Acústico",
+   "Folklore"
+  ],
+  "fecha_lanzamiento": "2024",
+  "colaboradores": [
+   {
+    "nombre": "Jorge C. y Los Andinos",
+    "rol": "artista invitado"
+   }
+  ]
+ },
+ {
+  "_id": "pod_001",
+  "tipo": "podcast",
+  "titulo": "Ruta Indie #12: grabar en casa",
+  "id_artista": 7,
+  "artista": "Vale Indie",
+  "duracion_seg": 1860,
+  "generos": [
+   "Podcast",
+   "Música"
+  ],
+  "temporada": 2,
+  "episodio": 12,
+  "invitados": [
+   "Mateo Ríos"
+  ],
+  "temas": [
+   "producción",
+   "home studio"
+  ],
+  "capitulos": [
+   {
+    "t": 0,
+    "titulo": "Intro"
+   },
+   {
+    "t": 300,
+    "titulo": "Micrófonos baratos que suenan bien"
+   },
+   {
+    "t": 1200,
+    "titulo": "Preguntas de oyentes"
+   }
+  ],
+  "fecha_lanzamiento": "2026"
+ },
+ {
+  "_id": "pod_002",
+  "tipo": "podcast",
+  "titulo": "Ruta Indie #13: vivir de la música en Bolivia",
+  "id_artista": 7,
+  "artista": "Vale Indie",
+  "duracion_seg": 2140,
+  "generos": [
+   "Podcast",
+   "Música"
+  ],
+  "temporada": 2,
+  "episodio": 13,
+  "invitados": [
+   "Jorge Condori",
+   "Ana Flores"
+  ],
+  "temas": [
+   "regalías",
+   "streaming",
+   "shows en vivo"
+  ],
+  "fecha_lanzamiento": "2026"
+ },
+ {
+  "_id": "alb_001",
+  "tipo": "album",
+  "titulo": "Raíces de altura",
+  "id_artista": 6,
+  "artista": "Jorge C. y Los Andinos",
+  "duracion_seg": 668,
+  "generos": [
+   "Folklore",
+   "Andino"
+  ],
+  "pistas": [
+   "trk_001",
+   "trk_002",
+   "trk_003"
+  ],
+  "sello": "Independiente",
+  "fecha_lanzamiento": "2026"
+ }
+]

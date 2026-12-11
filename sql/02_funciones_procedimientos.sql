@@ -20,6 +20,7 @@ SET search_path TO oltp;
 CREATE OR REPLACE FUNCTION fn_calcular_regalia(p_ingresos DECIMAL, p_porcentaje DECIMAL)
 RETURNS DECIMAL
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 BEGIN
     RETURN ROUND(p_ingresos * p_porcentaje / 100, 2);
@@ -30,6 +31,7 @@ $$;
 CREATE OR REPLACE FUNCTION fn_ingresos_del_mes(p_periodo DATE)
 RETURNS DECIMAL
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 DECLARE
     v_total DECIMAL(12,2);
@@ -46,6 +48,7 @@ $$;
 CREATE OR REPLACE FUNCTION fn_cuentas_por_dispositivo(p_id_dispositivo INT)
 RETURNS INT
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 DECLARE
     v_cantidad INT;
@@ -63,6 +66,7 @@ $$;
 CREATE OR REPLACE FUNCTION fn_generar_hash(p_texto VARCHAR)
 RETURNS VARCHAR
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 BEGIN
     RETURN ENCODE(SHA256(CONVERT_TO(p_texto, 'UTF8')), 'hex');
@@ -76,6 +80,7 @@ $$;
 CREATE OR REPLACE FUNCTION fn_obtener_dispositivo(p_huella VARCHAR, p_tipo VARCHAR)
 RETURNS INT
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 DECLARE
     v_hash            VARCHAR(64) := fn_generar_hash(p_huella);   -- hash automático
@@ -101,6 +106,7 @@ $$;
 CREATE OR REPLACE FUNCTION fn_trg_pago_fallido()
 RETURNS TRIGGER
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 DECLARE
     v_id_usuario INT;
@@ -139,6 +145,7 @@ EXECUTE FUNCTION fn_trg_pago_fallido();
 CREATE OR REPLACE FUNCTION fn_trg_control_registro()
 RETURNS TRIGGER
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 DECLARE
     v_cuentas_ip INT;
@@ -192,6 +199,7 @@ CREATE OR REPLACE PROCEDURE sp_registrar_usuario(
     p_dispositivo  VARCHAR
 )
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 DECLARE
     v_id_usuario      INT;
@@ -236,6 +244,7 @@ CREATE OR REPLACE PROCEDURE sp_convertir_en_artista(
     p_porcentaje        DECIMAL
 )
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 DECLARE
     v_titular VARCHAR(120);
@@ -265,6 +274,7 @@ $$;
 --     para cada artista con contrato vigente (usa las funciones 1.1 y 1.2).
 CREATE OR REPLACE PROCEDURE sp_cierre_mensual(p_periodo DATE)
 LANGUAGE plpgsql
+SET search_path = oltp   -- funciona aunque se llame desde otro esquema (DW o la página web)
 AS $$
 DECLARE
     v_inicio     DATE := DATE_TRUNC('month', p_periodo);   -- día 1 del mes
