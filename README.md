@@ -108,3 +108,10 @@ Conectar Power BI a las vistas `oro.v_kpi_*` y `oro.v_bi_cubo_pagos`, y cargar `
 | Data Warehouse | 17/11/2026 |
 | NoSQL | 24/11/2026 |
 | Proyecto integrador (funcionalidad) | 11/12/2026 |
+
+## Reproductor con audio real y letra sincronizada
+- Cada canción del catálogo (MongoDB) tiene `audio_url` → `web/public/audio/trk_XXX.mp3` (pistas instrumentales propias).
+- La letra (`letra.lineas[]`) tiene el segundo `t` de cada línea; la página la resalta al ritmo del audio.
+- Panel desplegable a la derecha (botón **Letra ☰**): portada, letra, créditos y cola.
+- Regla de negocio: la cuenta **Free** ve la letra bloqueada; **Premium** la ve completa.
+- En una base Mongo ya cargada (Atlas), el servidor agrega `audio_url` y las letras al arrancar (`actualizarCatalogo`).

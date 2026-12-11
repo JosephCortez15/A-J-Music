@@ -225,51 +225,172 @@ async function pantallaExplorar() {
   cargar();
 }
 
-// ---------- Reproductor simulado ----------
-const rep = { pista: null, t: 0, velocidad: 1, pausado: false, intervalo: null, like: false };
+// ---------- Reproductor (audio real) ----------
+// Cada canción del catálogo (MongoDB) trae "audio_url". Si el archivo dura menos
+// que la canción (pista de demostración en bucle), se repite hasta completar
+// duracion_seg. Si no hay audio (podcasts), el tiempo se simula.
+const audio = $('#audio');
+const rep = { pista: null, t: 0, dur: 0, pausado: false, intervalo: null, like: false, conAudio: false, completo: false, previo: 0, linea: -2 };
+let volumen = 0.8;
+try { volumen = Number(localStorage.getItem('ajmusic-vol') ?? 0.8); } catch { /* nada */ }
+let panelPreferido = true;
+try { panelPreferido = localStorage.getItem('ajmusic-panel') !== 'no'; } catch { /* nada */ }
+$('#rep-volumen').value = volumen;
+
+// Portada generada a partir del género (color) y las iniciales del título
+function colorDe(p) {
+  const g = (p.generos || [''])[0];
+  let h = 0; for (const c of g) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return `linear-gradient(135deg, hsl(${h} 70% 48%), hsl(${(h + 50) % 360} 65% 28%))`;
+}
+const iniciales = (t) => (String(t).trim()[0] || '♪').toUpperCase();
+function pintarPortada(el, p, ondas = false) {
+  el.style.background = colorDe(p);
+  el.innerHTML = e(iniciales(p.titulo)) + (ondas ? '<div class="ondas">' + '<i></i>'.repeat(14) + '</div>' : '');
+}
+
+function lineaActual() {
+  const l = rep.pista?.letra;
+  if (!l?.lineas?.length) return -1;
+  let idx = -1;
+  l.lineas.forEach((x, i) => { if (rep.t >= x.t) idx = i; });
+  return idx;
+}
+
 function reproducir(pista) {
   if (!pista) return;
   if (rep.pista) terminar(false);
-  Object.assign(rep, { pista, t: 0, pausado: false, like: false });
+  Object.assign(rep, { pista, t: 0, dur: pista.duracion_seg, pausado: false, like: false, conAudio: !!pista.audio_url, completo: false, previo: 0, linea: -2 });
   $('#reproductor').hidden = false;
   $('#rep-titulo').textContent = pista.titulo;
   $('#rep-artista').textContent = pista.artista;
-  $('#rep-dur').textContent = mmss(pista.duracion_seg);
+  pintarPortada($('#rep-portada'), pista);
+  $('#rep-dur').textContent = mmss(rep.dur);
   $('#rep-like').classList.remove('activo');
   $('#rep-pausa').textContent = '❚❚';
-  dibujarLetra();
+  $('#rep-modo').textContent = rep.conAudio ? '' : 'sin audio · simulado';
+  $('#rep-modo').hidden = rep.conAudio;
+  if (rep.conAudio) {
+    audio.src = pista.audio_url;
+    audio.volume = volumen;
+    audio.play().catch(() => { rep.pausado = true; $('#rep-pausa').textContent = '▶'; aviso('Toca ▶ para empezar a escuchar.'); });
+  } else { audio.pause(); audio.removeAttribute('src'); }
+  if ('mediaSession' in navigator && window.MediaMetadata) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: pista.titulo, artist: pista.artista, album: pista.album?.titulo || 'A&J Music' });
+  }
+  if (panelPreferido && innerWidth > 900) abrirPanel(true);
+  pintarPanel();
+  actualizar();
   clearInterval(rep.intervalo);
-  rep.intervalo = setInterval(() => {
-    if (rep.pausado) return;
-    rep.t = Math.min(rep.t + rep.velocidad, pista.duracion_seg);
-    $('#rep-t').textContent = mmss(rep.t);
-    $('#rep-progreso').style.width = (100 * rep.t / pista.duracion_seg) + '%';
-    dibujarLetra();
-    if (rep.t >= pista.duracion_seg) terminar(true);
-  }, 1000);
+  rep.intervalo = setInterval(tick, 250);
 }
-function dibujarLetra() {
-  const l = rep.pista?.letra;
-  const caja = $('#rep-letra');
-  if (!l) { caja.textContent = ''; return; }
-  if (l.bloqueada) { caja.innerHTML = '<span class="etiqueta premium">Letra sincronizada: solo Premium</span>'; return; }
-  const idx = l.lineas.reduce((a, x, i) => (rep.t >= x.t ? i : a), 0);
-  caja.innerHTML = l.lineas.slice(Math.max(idx - 1, 0), idx + 2).map((x, i) => `<div class="${l.lineas.indexOf(x) === idx ? 'actual' : ''}">${e(x.texto)}</div>`).join('');
+
+// Si el archivo es una canción completa (90 s o más) se usa su duración real
+audio.addEventListener('loadedmetadata', () => {
+  if (!rep.conAudio) return;
+  rep.completo = audio.duration >= 90;
+  audio.loop = !rep.completo;
+  if (rep.completo) { rep.dur = audio.duration; $('#rep-dur').textContent = mmss(rep.dur); }
+});
+audio.addEventListener('ended', () => { if (rep.pista && rep.completo) finDeCancion(); });
+audio.addEventListener('error', () => {
+  if (!rep.pista || !rep.conAudio) return;
+  rep.conAudio = false; $('#rep-modo').hidden = false; $('#rep-modo').textContent = 'audio no encontrado · simulado';
+});
+
+function tick() {
+  if (!rep.pista || rep.pausado) return;
+  if (rep.conAudio) {
+    if (rep.completo) rep.t = audio.currentTime;
+    else {
+      // avanza lo mismo que avanzó el audio (si dio la vuelta al bucle, suma lo que faltaba)
+      let d = audio.currentTime - rep.previo;
+      if (d < -1 && audio.duration) d += audio.duration;
+      if (d > 0 && d < 3) rep.t += d;
+      rep.previo = audio.currentTime;
+    }
+  } else rep.t += 0.25;
+  rep.t = Math.min(rep.t, rep.dur);
+  actualizar();
+  if (rep.t >= rep.dur - 0.05) finDeCancion();
 }
+
+function actualizar() {
+  if (!rep.pista) return;
+  $('#rep-t').textContent = mmss(rep.t);
+  $('#rep-progreso').style.width = (100 * rep.t / rep.dur) + '%';
+  const l = rep.pista.letra;
+  const idx = lineaActual();
+  $('#rep-letra').textContent = !l ? '' : l.bloqueada ? '🔒 Letra: solo Premium' : idx < 0 ? '♪ intro instrumental' : l.lineas[idx].texto;
+  if (idx !== rep.linea) { rep.linea = idx; marcarLetra(idx); }
+  const sonando = !rep.pausado;
+  $$('#panel-contenido .ondas i').forEach((b) => { b.style.height = sonando ? (15 + Math.random() * 85) + '%' : '12%'; });
+}
+
+function marcarLetra(idx) {
+  const caja = $('#panel-contenido .letra-completa');
+  if (!caja) return;
+  $$('.linea', caja).forEach((el) => {
+    const i = Number(el.dataset.i);
+    el.classList.toggle('actual', i === idx);
+    el.classList.toggle('pasada', i < idx);
+  });
+  const el = $(`.linea[data-i="${idx}"]`, caja);
+  if (el && document.body.classList.contains('con-panel')) caja.scrollTo({ top: el.offsetTop - caja.offsetTop - caja.clientHeight / 2 + el.clientHeight / 2, behavior: 'smooth' });
+  else if (idx < 0) caja.scrollTo({ top: 0 });
+}
+
+// Ir a un segundo de la canción (barra de progreso, letra o +15 s)
+function buscar(seg) {
+  if (!rep.pista) return;
+  rep.t = Math.max(0, Math.min(seg, rep.dur - 0.5));
+  if (rep.conAudio && audio.duration) {
+    audio.currentTime = rep.completo ? rep.t : rep.t % audio.duration;
+    rep.previo = audio.currentTime;
+  }
+  actualizar();
+}
+$('#rep-pista').onclick = (ev) => { const r = ev.currentTarget.getBoundingClientRect(); buscar(rep.dur * (ev.clientX - r.left) / r.width); };
+$('#rep-velocidad').onclick = () => buscar(rep.t + 15);
+$('#rep-volumen').oninput = (ev) => { volumen = Number(ev.target.value); audio.volume = volumen; try { localStorage.setItem('ajmusic-vol', volumen); } catch { /* nada */ } };
+
 // Al terminar o detener: si escuchó 30 s o más cuenta como reproducción ("play")
 async function terminar(completa) {
   const p = rep.pista;
   clearInterval(rep.intervalo);
+  audio.pause();
   rep.pista = null;
   if (!p) return;
   if (completa || rep.t >= 30) {
     try { await api('/actividad', { body: { id_contenido: p._id, accion: 'play', segundos: Math.round(rep.t) } }); } catch (err) { aviso(err.message, 'error'); }
   }
-  if (completa) { $('#rep-titulo').textContent = p.titulo + ' (terminó)'; }
 }
-$('#rep-pausa').onclick = () => { rep.pausado = !rep.pausado; $('#rep-pausa').textContent = rep.pausado ? '▶' : '❚❚'; };
-$('#rep-velocidad').onclick = () => { rep.velocidad = rep.velocidad === 1 ? 20 : 1; $('#rep-velocidad').textContent = 'x' + rep.velocidad; };
-$('#rep-detener').onclick = () => { terminar(false); $('#reproductor').hidden = true; };
+function siguienteDe(p) {
+  const lista = (catalogoActual.length ? catalogoActual : [p]).filter((c) => c.tipo !== 'album');
+  const i = lista.findIndex((c) => c._id === p._id);
+  return lista.slice(i + 1).concat(lista.slice(0, Math.max(i, 0))).filter((c) => c._id !== p._id);
+}
+async function finDeCancion() {
+  const p = rep.pista;
+  if (!p) return;
+  await terminar(true);
+  const sig = siguienteDe(p)[0];
+  if (sig) reproducir(sig); else detenerTodo();
+}
+function detenerTodo() {
+  terminar(false);
+  audio.pause();
+  $('#reproductor').hidden = true;
+  cerrarPanel();
+}
+$('#rep-pausa').onclick = () => {
+  if (!rep.pista) return;
+  rep.pausado = !rep.pausado;
+  $('#rep-pausa').textContent = rep.pausado ? '▶' : '❚❚';
+  if (rep.conAudio) { if (rep.pausado) audio.pause(); else audio.play().then(() => { rep.previo = audio.currentTime; }).catch(() => {}); }
+  actualizar();
+};
+$('#rep-detener').onclick = () => detenerTodo();
 $('#rep-like').onclick = async () => {
   if (!rep.pista || rep.like) return;
   try { await api('/actividad', { body: { id_contenido: rep.pista._id, accion: 'like' } }); rep.like = true; $('#rep-like').classList.add('activo'); aviso('Te gusta “' + rep.pista.titulo + '”.'); }
@@ -282,13 +403,66 @@ $('#rep-saltar').onclick = async () => {
   if (rep.t < 30) {
     try { await api('/actividad', { body: { id_contenido: p._id, accion: 'skip', segundos: Math.round(rep.t) } }); }
     catch (err) { aviso(err.message, 'error'); return; }
+    clearInterval(rep.intervalo); audio.pause(); rep.pista = null;
   } else { await terminar(false); }
-  clearInterval(rep.intervalo);
-  rep.pista = null;
-  const lista = catalogoActual.length ? catalogoActual : [p];
-  const sig = lista[(lista.findIndex((c) => c._id === p._id) + 1) % lista.length];
-  if (sig && sig._id !== p._id) reproducir(sig); else $('#reproductor').hidden = true;
+  const sig = siguienteDe(p)[0];
+  if (sig) reproducir(sig); else detenerTodo();
 };
+
+// ---------- Panel desplegable (derecha): portada, letra sincronizada, créditos y cola ----------
+function abrirPanel(auto = false) {
+  document.body.classList.add('con-panel');
+  $('#panel-ahora').setAttribute('aria-hidden', 'false');
+  $('#rep-panel').classList.add('activo');
+  if (!auto) { panelPreferido = true; try { localStorage.setItem('ajmusic-panel', 'si'); } catch { /* nada */ } }
+  rep.linea = -2; actualizar();
+}
+function cerrarPanel(manual = false) {
+  document.body.classList.remove('con-panel');
+  $('#panel-ahora').setAttribute('aria-hidden', 'true');
+  $('#rep-panel').classList.remove('activo');
+  if (manual) { panelPreferido = false; try { localStorage.setItem('ajmusic-panel', 'no'); } catch { /* nada */ } }
+}
+$('#rep-panel').onclick = () => (document.body.classList.contains('con-panel') ? cerrarPanel(true) : abrirPanel());
+$('#panel-cerrar').onclick = () => cerrarPanel(true);
+
+function pintarPanel() {
+  const caja = $('#panel-contenido');
+  const p = rep.pista;
+  if (!p) { caja.innerHTML = '<p class="tenue">Elige una canción para empezar.</p>'; return; }
+  const l = p.letra;
+  let letra;
+  if (!l) letra = '<p class="tenue">Este contenido no tiene letra.</p>';
+  else if (l.bloqueada) letra = `<div class="letra-bloqueada"><b>🔒 La letra sincronizada es de Premium</b>
+      <p class="tenue" style="margin:6px 0 10px">Con Premium ves la letra al ritmo de la canción, saltas sin límite y creas playlists ilimitadas.</p>
+      <a href="#/cuenta"><button class="chico">Pasarme a Premium</button></a></div>`;
+  else letra = `<div class="letra-completa">${l.lineas.map((x, i) =>
+      (x.parte ? `<div class="parte">${e(x.parte)}</div>` : '') + `<div class="linea" data-i="${i}" data-t="${x.t}" title="Ir a ${mmss(x.t)}">${e(x.texto)}</div>`).join('')}</div>
+      ${l.autoria ? `<p class="tenue" style="font-size:12px;margin-top:8px">${e(l.autoria)}</p>` : ''}`;
+  const colab = (p.colaboradores || []).map((c) => `${e(c.nombre)} <span>· ${e(c.rol)}</span>`);
+  const creditos = [
+    ...colab,
+    p.instrumentos?.length ? `<span>Instrumentos:</span> ${e(p.instrumentos.join(', '))}` : '',
+    p.bpm ? `<span>Tempo:</span> ${e(p.bpm)} BPM` : '',
+    p.sello ? `<span>Sello:</span> ${e(p.sello)}` : '',
+    p.audio?.licencia ? `<span>Audio:</span> ${e(p.audio.licencia)}` : '',
+  ].filter(Boolean);
+  const cola = siguienteDe(p).slice(0, 4);
+  caja.innerHTML = `
+    <div class="portada grande" id="panel-portada"></div>
+    <h2>${e(p.titulo)}</h2>
+    <div class="meta">${e(p.artista)}${p.album?.titulo ? ' · ' + e(p.album.titulo) : ''}${p.fecha_lanzamiento ? ' · ' + e(String(p.fecha_lanzamiento).slice(0, 4)) : ''}</div>
+    <div class="chips" style="margin-top:10px">${(p.generos || []).map((g) => `<span class="etiqueta">${e(g)}</span>`).join(' ')}</div>
+    <div class="seccion"><b>Letra</b>${letra}</div>
+    ${creditos.length ? `<div class="seccion"><b>Créditos</b><div class="creditos">${creditos.map((c) => '<div>' + c + '</div>').join('')}</div></div>` : ''}
+    ${cola.length ? `<div class="seccion"><b>A continuación</b><div class="cola">${cola.map((c) => `<button data-cola="${e(c._id)}"><span class="portada mini" data-portada="${e(c._id)}"></span><span><b>${e(c.titulo)}</b><br><span class="tenue" style="font-size:13px">${e(c.artista)}</span></span></button>`).join('')}</div></div>` : ''}`;
+  pintarPortada($('#panel-portada'), p, true);
+  cola.forEach((c) => pintarPortada($(`[data-portada="${c._id}"]`, caja), c));
+  $$('.linea', caja).forEach((el) => el.onclick = () => buscar(Number(el.dataset.t)));
+  $$('[data-cola]', caja).forEach((b) => b.onclick = () => reproducir(cola.find((c) => c._id === b.dataset.cola)));
+  rep.linea = -2;
+}
+pintarPanel();
 
 // ---------- Playlists (MongoDB) ----------
 async function pantallaPlaylists() {
@@ -605,7 +779,7 @@ function navegar() {
   (rutas[r] || pantallaExplorar)();
 }
 $('#salir').onclick = async () => {
-  await terminar(false); $('#reproductor').hidden = true;   // guardar lo escuchado antes de salir
+  await terminar(false); $('#reproductor').hidden = true; cerrarPanel();   // guardar lo escuchado antes de salir
   try { await api('/logout', { body: {} }); } catch { /* nada */ }
   sesion = { token: null, usuario: null }; guardarSesion(); location.hash = '#/login';
 };

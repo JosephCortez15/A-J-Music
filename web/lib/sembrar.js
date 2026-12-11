@@ -151,5 +151,19 @@ async function sembrar(db, log = console.log) {
   log('Índices creados. Carga terminada.');
 }
 
+// Actualiza en una base YA cargada (por ejemplo Atlas) los campos nuevos del
+// catálogo: audio_url, audio, bpm y la letra completa. No toca playlists ni actividad.
+async function actualizarCatalogo(db, log = console.log) {
+  const catalogo = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'nosql', 'datos', 'catalogo.json'), 'utf8'));
+  let n = 0;
+  for (const d of catalogo.filter((x) => x.audio_url)) {
+    const r = await db.collection('catalogo').updateOne(
+      { _id: d._id, $or: [{ audio_url: { $exists: false } }, { 'letra.autoria': { $exists: false } }] },
+      { $set: { audio_url: d.audio_url, audio: d.audio, bpm: d.bpm, letra: d.letra } });
+    n += r.modifiedCount || 0;
+  }
+  if (n) log('catalogo: audio y letras actualizados en', n, 'canciones');
+  return n;
+}
 
-module.exports = { sembrar };
+module.exports = { sembrar, actualizarCatalogo };

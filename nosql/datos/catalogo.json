@@ -1,689 +1,2711 @@
 [
- {
-  "_id": "trk_001",
-  "tipo": "cancion",
-  "titulo": "Amanecer en el Illimani",
-  "id_artista": 6,
-  "artista": "Jorge C. y Los Andinos",
-  "duracion_seg": 214,
-  "generos": [
-   "Folklore",
-   "Andino"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Raíces de altura",
-   "pista": 1
+  {
+    "_id": "trk_001",
+    "tipo": "cancion",
+    "titulo": "Amanecer en el Illimani",
+    "id_artista": 6,
+    "artista": "Jorge C. y Los Andinos",
+    "duracion_seg": 214,
+    "generos": [
+      "Folklore",
+      "Andino"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Raíces de altura",
+      "pista": 1
+    },
+    "colaboradores": [
+      {
+        "nombre": "Jorge Condori",
+        "rol": "charango"
+      },
+      {
+        "nombre": "Hilda Mamani",
+        "rol": "voz"
+      }
+    ],
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Sale el sol sobre el Illimani",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 21.0,
+          "texto": "y la quena empieza a cantar"
+        },
+        {
+          "t": 32.5,
+          "texto": "bailamos en la plaza vieja"
+        },
+        {
+          "t": 43.5,
+          "texto": "hasta que vuelva a amanecer"
+        },
+        {
+          "t": 66.0,
+          "texto": "Amanecer, amanecer en la altura",
+          "parte": "Coro"
+        },
+        {
+          "t": 77.0,
+          "texto": "el viento lleva mi canción"
+        },
+        {
+          "t": 99.5,
+          "texto": "Charango viejo de mi abuelo",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 110.5,
+          "texto": "cuerdas que saben esperar"
+        },
+        {
+          "t": 122.0,
+          "texto": "la ciudad se despierta lenta"
+        },
+        {
+          "t": 133.0,
+          "texto": "y el bombo vuelve a sonar"
+        },
+        {
+          "t": 155.5,
+          "texto": "Amanecer, amanecer en la altura",
+          "parte": "Coro"
+        },
+        {
+          "t": 166.5,
+          "texto": "el viento lleva mi canción"
+        },
+        {
+          "t": 189.0,
+          "texto": "Amanecer, amanecer en la altura",
+          "parte": "Final"
+        },
+        {
+          "t": 200.0,
+          "texto": "el viento lleva mi canción"
+        }
+      ]
+    },
+    "instrumentos": [
+      "charango",
+      "quena",
+      "bombo"
+    ],
+    "audio_url": "/audio/trk_001.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 34.91,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 110
   },
-  "colaboradores": [
-   {
-    "nombre": "Jorge Condori",
-    "rol": "charango"
-   },
-   {
-    "nombre": "Hilda Mamani",
-    "rol": "voz"
-   }
-  ],
-  "letra": {
-   "sincronizada": true,
-   "idioma": "es",
-   "lineas": [
-    {
-     "t": 0,
-     "texto": "Sale el sol sobre el Illimani"
+  {
+    "_id": "trk_002",
+    "tipo": "cancion",
+    "titulo": "Morenada del Gran Poder",
+    "id_artista": 6,
+    "artista": "Jorge C. y Los Andinos",
+    "duracion_seg": 256,
+    "generos": [
+      "Folklore",
+      "Morenada"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Raíces de altura",
+      "pista": 2
     },
-    {
-     "t": 8,
-     "texto": "y la quena empieza a cantar"
+    "colaboradores": [
+      {
+        "nombre": "Banda Pagador",
+        "rol": "bronces"
+      }
+    ],
+    "festividad": "Gran Poder",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Matraca en mano, paso lento",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 23.5,
+          "texto": "baja la Morenada al Gran Poder"
+        },
+        {
+          "t": 37.5,
+          "texto": "las trenzas brillan con el viento"
+        },
+        {
+          "t": 51.0,
+          "texto": "la banda empieza a crecer"
+        },
+        {
+          "t": 78.0,
+          "texto": "Morenada, morenada",
+          "parte": "Coro"
+        },
+        {
+          "t": 92.0,
+          "texto": "que retumba en el corazón"
+        },
+        {
+          "t": 119.0,
+          "texto": "Bordados de oro en la avenida",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 133.0,
+          "texto": "un año entero de ensayar"
+        },
+        {
+          "t": 146.5,
+          "texto": "mi barrio entero se ilumina"
+        },
+        {
+          "t": 160.0,
+          "texto": "cuando empezamos a bailar"
+        },
+        {
+          "t": 187.5,
+          "texto": "Morenada, morenada",
+          "parte": "Coro"
+        },
+        {
+          "t": 201.0,
+          "texto": "que retumba en el corazón"
+        },
+        {
+          "t": 228.5,
+          "texto": "Morenada, morenada",
+          "parte": "Final"
+        },
+        {
+          "t": 242.0,
+          "texto": "que retumba en el corazón"
+        }
+      ]
     },
-    {
-     "t": 16,
-     "texto": "bailamos en la plaza vieja"
+    "audio_url": "/audio/trk_002.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 37.65,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
     },
-    {
-     "t": 24,
-     "texto": "hasta que vuelva a amanecer"
+    "bpm": 102
+  },
+  {
+    "_id": "trk_003",
+    "tipo": "cancion",
+    "titulo": "Cumbia del Titicaca",
+    "id_artista": 6,
+    "artista": "Jorge C. y Los Andinos",
+    "duracion_seg": 198,
+    "generos": [
+      "Cumbia",
+      "Andino"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Raíces de altura",
+      "pista": 3
+    },
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "A orillas del Titicaca",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 20.0,
+          "texto": "la balsa se mueve al compás"
+        },
+        {
+          "t": 30.5,
+          "texto": "el sol se esconde en la isla"
+        },
+        {
+          "t": 40.5,
+          "texto": "y la cumbia pide más"
+        },
+        {
+          "t": 61.0,
+          "texto": "Cumbia del lago, cumbia del lago",
+          "parte": "Coro"
+        },
+        {
+          "t": 71.5,
+          "texto": "mueve la cadera, no te quedes atrás"
+        },
+        {
+          "t": 92.0,
+          "texto": "Totora y agua cristalina",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 102.0,
+          "texto": "guitarra eléctrica y acordeón"
+        },
+        {
+          "t": 112.5,
+          "texto": "Copacabana está de fiesta"
+        },
+        {
+          "t": 122.5,
+          "texto": "y te busco en el malecón"
+        },
+        {
+          "t": 143.0,
+          "texto": "Cumbia del lago, cumbia del lago",
+          "parte": "Coro"
+        },
+        {
+          "t": 153.5,
+          "texto": "mueve la cadera, no te quedes atrás"
+        },
+        {
+          "t": 174.0,
+          "texto": "Cumbia del lago, cumbia del lago",
+          "parte": "Final"
+        },
+        {
+          "t": 184.0,
+          "texto": "mueve la cadera, no te quedes atrás"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_003.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 40.0,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 96
+  },
+  {
+    "_id": "trk_004",
+    "tipo": "cancion",
+    "titulo": "Caporal de mi tierra",
+    "id_artista": 6,
+    "artista": "Jorge C. y Los Andinos",
+    "duracion_seg": 231,
+    "generos": [
+      "Folklore",
+      "Caporal"
+    ],
+    "fecha_lanzamiento": "2025",
+    "colaboradores": [
+      {
+        "nombre": "Los Kjarkitas",
+        "rol": "coros"
+      },
+      {
+        "nombre": "Jorge Condori",
+        "rol": "charango"
+      }
+    ],
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Salto alto con mis botas",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 22.0,
+          "texto": "cascabeles al caminar"
+        },
+        {
+          "t": 34.5,
+          "texto": "el caporal de mi tierra"
+        },
+        {
+          "t": 46.5,
+          "texto": "no se cansa de bailar"
+        },
+        {
+          "t": 71.0,
+          "texto": "Caporal, caporal",
+          "parte": "Coro"
+        },
+        {
+          "t": 83.0,
+          "texto": "la tierra entera va a temblar"
+        },
+        {
+          "t": 107.5,
+          "texto": "Chicotillo al aire libre",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 119.5,
+          "texto": "la tropa marca la ilusión"
+        },
+        {
+          "t": 132.0,
+          "texto": "mi madre me mira y sonríe"
+        },
+        {
+          "t": 144.0,
+          "texto": "desde el balcón de la estación"
+        },
+        {
+          "t": 168.5,
+          "texto": "Caporal, caporal",
+          "parte": "Coro"
+        },
+        {
+          "t": 180.5,
+          "texto": "la tierra entera va a temblar"
+        },
+        {
+          "t": 205.0,
+          "texto": "Caporal, caporal",
+          "parte": "Final"
+        },
+        {
+          "t": 217.0,
+          "texto": "la tierra entera va a temblar"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_004.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 38.02,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 101
+  },
+  {
+    "_id": "trk_005",
+    "tipo": "cancion",
+    "titulo": "Saya del Yungas",
+    "id_artista": 6,
+    "artista": "Jorge C. y Los Andinos",
+    "duracion_seg": 245,
+    "generos": [
+      "Folklore",
+      "Saya"
+    ],
+    "fecha_lanzamiento": "2025",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Bajando a los Yungas",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 23.0,
+          "texto": "el tambor suena de verdad"
+        },
+        {
+          "t": 36.0,
+          "texto": "la saya cuenta historias"
+        },
+        {
+          "t": 49.0,
+          "texto": "de lucha y de libertad"
+        },
+        {
+          "t": 75.0,
+          "texto": "Saya, saya del valle",
+          "parte": "Coro"
+        },
+        {
+          "t": 88.0,
+          "texto": "la voz que nadie va a callar"
+        },
+        {
+          "t": 114.0,
+          "texto": "Coca verde en la ladera",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 127.0,
+          "texto": "la cuesta llena de calor"
+        },
+        {
+          "t": 140.0,
+          "texto": "cantamos todos en la rueda"
+        },
+        {
+          "t": 153.0,
+          "texto": "con la guitarra y el tambor"
+        },
+        {
+          "t": 179.0,
+          "texto": "Saya, saya del valle",
+          "parte": "Coro"
+        },
+        {
+          "t": 192.0,
+          "texto": "la voz que nadie va a callar"
+        },
+        {
+          "t": 218.0,
+          "texto": "Saya, saya del valle",
+          "parte": "Final"
+        },
+        {
+          "t": 231.0,
+          "texto": "la voz que nadie va a callar"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_005.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 35.56,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 108
+  },
+  {
+    "_id": "trk_006",
+    "tipo": "cancion",
+    "titulo": "Cumbia pa' la fiesta",
+    "id_artista": 6,
+    "artista": "Jorge C. y Los Andinos",
+    "duracion_seg": 187,
+    "generos": [
+      "Cumbia"
+    ],
+    "fecha_lanzamiento": "2026",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Llegó el viernes, sube el volumen",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 19.5,
+          "texto": "que la semana ya pasó"
+        },
+        {
+          "t": 29.0,
+          "texto": "la cumbia entra por la puerta"
+        },
+        {
+          "t": 39.0,
+          "texto": "y la pena se marchó"
+        },
+        {
+          "t": 58.0,
+          "texto": "Cumbia pa' la fiesta",
+          "parte": "Coro"
+        },
+        {
+          "t": 67.5,
+          "texto": "que nadie se quede sin bailar"
+        },
+        {
+          "t": 86.5,
+          "texto": "Una ronda para todos",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 96.5,
+          "texto": "la cuadra entera en el salón"
+        },
+        {
+          "t": 106.0,
+          "texto": "mi tía baila con mi primo"
+        },
+        {
+          "t": 115.5,
+          "texto": "y el abuelo pide otra canción"
+        },
+        {
+          "t": 134.5,
+          "texto": "Cumbia pa' la fiesta",
+          "parte": "Coro"
+        },
+        {
+          "t": 144.0,
+          "texto": "que nadie se quede sin bailar"
+        },
+        {
+          "t": 163.5,
+          "texto": "Cumbia pa' la fiesta",
+          "parte": "Final"
+        },
+        {
+          "t": 173.0,
+          "texto": "que nadie se quede sin bailar"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_006.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 39.59,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 97
+  },
+  {
+    "_id": "trk_007",
+    "tipo": "cancion",
+    "titulo": "Minibús de las seis",
+    "id_artista": 7,
+    "artista": "Vale Indie",
+    "duracion_seg": 203,
+    "generos": [
+      "Indie",
+      "Pop"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Ciudad de altura",
+      "pista": 1
+    },
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Escribo canciones en el minibús",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 20.5,
+          "texto": "con la ciudad de fondo"
+        },
+        {
+          "t": 31.0,
+          "texto": "cada parada es un verso"
+        },
+        {
+          "t": 41.5,
+          "texto": "cada curva un acorde nuevo"
+        },
+        {
+          "t": 62.5,
+          "texto": "Minibús de las seis, minibús de las seis",
+          "parte": "Coro"
+        },
+        {
+          "t": 73.0,
+          "texto": "llévame lejos de aquí"
+        },
+        {
+          "t": 94.0,
+          "texto": "El voceador grita mi barrio",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 105.0,
+          "texto": "y yo me olvido de bajar"
+        },
+        {
+          "t": 115.5,
+          "texto": "la ventana empañada guarda"
+        },
+        {
+          "t": 126.0,
+          "texto": "lo que no supe terminar"
+        },
+        {
+          "t": 147.0,
+          "texto": "Minibús de las seis, minibús de las seis",
+          "parte": "Coro"
+        },
+        {
+          "t": 157.5,
+          "texto": "llévame lejos de aquí"
+        },
+        {
+          "t": 178.5,
+          "texto": "Minibús de las seis, minibús de las seis",
+          "parte": "Final"
+        },
+        {
+          "t": 189.0,
+          "texto": "llévame lejos de aquí"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_007.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 35.56,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 108
+  },
+  {
+    "_id": "trk_008",
+    "tipo": "cancion",
+    "titulo": "Teleférico rojo",
+    "id_artista": 7,
+    "artista": "Vale Indie",
+    "duracion_seg": 189,
+    "generos": [
+      "Indie"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Ciudad de altura",
+      "pista": 2
+    },
+    "colaboradores": [
+      {
+        "nombre": "Vale Indie",
+        "rol": "voz"
+      },
+      {
+        "nombre": "Mateo Ríos",
+        "rol": "producción"
+      }
+    ],
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Colgado del cielo en el teleférico rojo",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 19.5,
+          "texto": "veo los techos pasar"
+        },
+        {
+          "t": 29.5,
+          "texto": "tu nombre escrito en la neblina"
+        },
+        {
+          "t": 39.0,
+          "texto": "que no deja de bajar"
+        },
+        {
+          "t": 58.5,
+          "texto": "Teleférico rojo",
+          "parte": "Coro"
+        },
+        {
+          "t": 68.0,
+          "texto": "subiendo hasta donde estás"
+        },
+        {
+          "t": 87.5,
+          "texto": "Tres minutos entre dos montañas",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 97.5,
+          "texto": "suficiente para pensar"
+        },
+        {
+          "t": 107.0,
+          "texto": "que la ciudad desde aquí arriba"
+        },
+        {
+          "t": 117.0,
+          "texto": "se parece a tu mirar"
+        },
+        {
+          "t": 136.0,
+          "texto": "Teleférico rojo",
+          "parte": "Coro"
+        },
+        {
+          "t": 146.0,
+          "texto": "subiendo hasta donde estás"
+        },
+        {
+          "t": 165.5,
+          "texto": "Teleférico rojo",
+          "parte": "Final"
+        },
+        {
+          "t": 175.0,
+          "texto": "subiendo hasta donde estás"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_008.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 32.0,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 120
+  },
+  {
+    "_id": "trk_009",
+    "tipo": "cancion",
+    "titulo": "Postales de Sopocachi",
+    "id_artista": 7,
+    "artista": "Vale Indie",
+    "duracion_seg": 221,
+    "generos": [
+      "Indie",
+      "Pop"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Ciudad de altura",
+      "pista": 3
+    },
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Postales de Sopocachi",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 21.5,
+          "texto": "un café en la plaza Avaroa"
+        },
+        {
+          "t": 33.0,
+          "texto": "las palomas nos conocen"
+        },
+        {
+          "t": 45.0,
+          "texto": "y la tarde nunca se acaba"
+        },
+        {
+          "t": 68.0,
+          "texto": "Guardo tus postales",
+          "parte": "Coro"
+        },
+        {
+          "t": 79.5,
+          "texto": "en el cajón de la memoria"
+        },
+        {
+          "t": 102.5,
+          "texto": "Librerías de segunda mano",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 114.5,
+          "texto": "una canción en el balcón"
+        },
+        {
+          "t": 126.0,
+          "texto": "si me pierdo en estas calles"
+        },
+        {
+          "t": 137.5,
+          "texto": "búscame en tu corazón"
+        },
+        {
+          "t": 160.5,
+          "texto": "Guardo tus postales",
+          "parte": "Coro"
+        },
+        {
+          "t": 172.0,
+          "texto": "en el cajón de la memoria"
+        },
+        {
+          "t": 195.5,
+          "texto": "Guardo tus postales",
+          "parte": "Final"
+        },
+        {
+          "t": 207.0,
+          "texto": "en el cajón de la memoria"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_009.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 33.39,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 115
+  },
+  {
+    "_id": "trk_010",
+    "tipo": "cancion",
+    "titulo": "Domingo en el Prado",
+    "id_artista": 7,
+    "artista": "Vale Indie",
+    "duracion_seg": 176,
+    "generos": [
+      "Pop"
+    ],
+    "fecha_lanzamiento": "2025",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Domingo en el Prado",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 19.0,
+          "texto": "los globos suben sin razón"
+        },
+        {
+          "t": 28.0,
+          "texto": "helado de canela en la mano"
+        },
+        {
+          "t": 37.0,
+          "texto": "y en la otra tu canción"
+        },
+        {
+          "t": 54.5,
+          "texto": "Domingo, domingo",
+          "parte": "Coro"
+        },
+        {
+          "t": 63.5,
+          "texto": "no te quiero ver pasar"
+        },
+        {
+          "t": 81.5,
+          "texto": "El fotógrafo de la esquina",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 90.5,
+          "texto": "nos retrata sin preguntar"
+        },
+        {
+          "t": 99.5,
+          "texto": "guardaremos esta tarde"
+        },
+        {
+          "t": 108.5,
+          "texto": "para el lunes recordar"
+        },
+        {
+          "t": 126.0,
+          "texto": "Domingo, domingo",
+          "parte": "Coro"
+        },
+        {
+          "t": 135.0,
+          "texto": "no te quiero ver pasar"
+        },
+        {
+          "t": 153.0,
+          "texto": "Domingo, domingo",
+          "parte": "Final"
+        },
+        {
+          "t": 162.0,
+          "texto": "no te quiero ver pasar"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_010.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 33.98,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 113
+  },
+  {
+    "_id": "trk_011",
+    "tipo": "cancion",
+    "titulo": "Neblina",
+    "id_artista": 7,
+    "artista": "Vale Indie",
+    "duracion_seg": 240,
+    "generos": [
+      "Indie",
+      "Alternativo"
+    ],
+    "fecha_lanzamiento": "2025",
+    "version": "en vivo",
+    "lugar": "Teatro Municipal",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Neblina en la ventana",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 22.5,
+          "texto": "no se ve ni el Illimani"
+        },
+        {
+          "t": 35.5,
+          "texto": "la radio dice que hace frío"
+        },
+        {
+          "t": 48.0,
+          "texto": "y yo pienso que te vi"
+        },
+        {
+          "t": 73.5,
+          "texto": "Neblina, neblina",
+          "parte": "Coro"
+        },
+        {
+          "t": 86.0,
+          "texto": "esconde lo que no sé decir"
+        },
+        {
+          "t": 111.5,
+          "texto": "Luces amarillas en la calle",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 124.5,
+          "texto": "pasos que no vuelven más"
+        },
+        {
+          "t": 137.0,
+          "texto": "la ciudad entera se borra"
+        },
+        {
+          "t": 150.0,
+          "texto": "y solo quedas tú detrás"
+        },
+        {
+          "t": 175.0,
+          "texto": "Neblina, neblina",
+          "parte": "Coro"
+        },
+        {
+          "t": 188.0,
+          "texto": "esconde lo que no sé decir"
+        },
+        {
+          "t": 213.5,
+          "texto": "Neblina, neblina",
+          "parte": "Final"
+        },
+        {
+          "t": 226.0,
+          "texto": "esconde lo que no sé decir"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_011.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 35.56,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 108
+  },
+  {
+    "_id": "trk_012",
+    "tipo": "cancion",
+    "titulo": "Lluvia en la ventana",
+    "id_artista": 5,
+    "artista": "Ana Flores Acústico",
+    "duracion_seg": 232,
+    "generos": [
+      "Acústico",
+      "Folk"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Cuerdas",
+      "pista": 1
+    },
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Guitarra y voz en la ventana",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 22.0,
+          "texto": "la lluvia marca el compás"
+        },
+        {
+          "t": 34.5,
+          "texto": "no hace falta decir nada"
+        },
+        {
+          "t": 46.5,
+          "texto": "si la canción lo dice más"
+        },
+        {
+          "t": 71.0,
+          "texto": "Lluvia en la ventana",
+          "parte": "Coro"
+        },
+        {
+          "t": 83.5,
+          "texto": "quédate un rato más"
+        },
+        {
+          "t": 108.0,
+          "texto": "El té se enfría en la mesa",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 120.0,
+          "texto": "el gato duerme en el sofá"
+        },
+        {
+          "t": 132.5,
+          "texto": "afuera el mundo se apresura"
+        },
+        {
+          "t": 144.5,
+          "texto": "aquí el tiempo puede esperar"
+        },
+        {
+          "t": 169.0,
+          "texto": "Lluvia en la ventana",
+          "parte": "Coro"
+        },
+        {
+          "t": 181.5,
+          "texto": "quédate un rato más"
+        },
+        {
+          "t": 206.0,
+          "texto": "Lluvia en la ventana",
+          "parte": "Final"
+        },
+        {
+          "t": 218.0,
+          "texto": "quédate un rato más"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_012.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 43.15,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 89
+  },
+  {
+    "_id": "trk_013",
+    "tipo": "cancion",
+    "titulo": "Café de la tarde",
+    "id_artista": 5,
+    "artista": "Ana Flores Acústico",
+    "duracion_seg": 198,
+    "generos": [
+      "Acústico"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Cuerdas",
+      "pista": 2
+    },
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Café de la tarde",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 20.0,
+          "texto": "pan de la esquina y conversación"
+        },
+        {
+          "t": 30.5,
+          "texto": "mi madre cuenta viejas historias"
+        },
+        {
+          "t": 40.5,
+          "texto": "con la radio en un rincón"
+        },
+        {
+          "t": 61.0,
+          "texto": "Café de la tarde",
+          "parte": "Coro"
+        },
+        {
+          "t": 71.5,
+          "texto": "sabe a casa y a canción"
+        },
+        {
+          "t": 92.0,
+          "texto": "Las cinco en punto en la cocina",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 102.0,
+          "texto": "la luz entra por el balcón"
+        },
+        {
+          "t": 112.5,
+          "texto": "no hay prisa en esta mesa"
+        },
+        {
+          "t": 122.5,
+          "texto": "solo tiempo y corazón"
+        },
+        {
+          "t": 143.0,
+          "texto": "Café de la tarde",
+          "parte": "Coro"
+        },
+        {
+          "t": 153.5,
+          "texto": "sabe a casa y a canción"
+        },
+        {
+          "t": 174.0,
+          "texto": "Café de la tarde",
+          "parte": "Final"
+        },
+        {
+          "t": 184.0,
+          "texto": "sabe a casa y a canción"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_013.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 48.0,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 80
+  },
+  {
+    "_id": "trk_014",
+    "tipo": "cancion",
+    "titulo": "Valle de la Luna",
+    "id_artista": 5,
+    "artista": "Ana Flores Acústico",
+    "duracion_seg": 265,
+    "generos": [
+      "Acústico",
+      "Folk"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Cuerdas",
+      "pista": 3
+    },
+    "colaboradores": [
+      {
+        "nombre": "Ana Flores",
+        "rol": "guitarra"
+      },
+      {
+        "nombre": "Luis Arce",
+        "rol": "violín"
+      }
+    ],
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Rocas que parecen castillos",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 24.0,
+          "texto": "en el Valle de la Luna"
+        },
+        {
+          "t": 38.5,
+          "texto": "camino entre sus agujas"
+        },
+        {
+          "t": 52.5,
+          "texto": "sin apuro y sin fortuna"
+        },
+        {
+          "t": 81.0,
+          "texto": "Valle de la Luna",
+          "parte": "Coro"
+        },
+        {
+          "t": 95.0,
+          "texto": "guárdame un lugar al sol"
+        },
+        {
+          "t": 123.5,
+          "texto": "El viento talló estas formas",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 137.5,
+          "texto": "con paciencia de mil años"
+        },
+        {
+          "t": 152.0,
+          "texto": "yo apenas tengo una guitarra"
+        },
+        {
+          "t": 166.0,
+          "texto": "y un par de sueños extraños"
+        },
+        {
+          "t": 194.5,
+          "texto": "Valle de la Luna",
+          "parte": "Coro"
+        },
+        {
+          "t": 208.5,
+          "texto": "guárdame un lugar al sol"
+        },
+        {
+          "t": 237.0,
+          "texto": "Valle de la Luna",
+          "parte": "Final"
+        },
+        {
+          "t": 251.0,
+          "texto": "guárdame un lugar al sol"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_014.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 48.0,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 80
+  },
+  {
+    "_id": "trk_015",
+    "tipo": "cancion",
+    "titulo": "Carta a mi abuela",
+    "id_artista": 5,
+    "artista": "Ana Flores Acústico",
+    "duracion_seg": 248,
+    "generos": [
+      "Acústico",
+      "Folk"
+    ],
+    "fecha_lanzamiento": "2025",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Querida abuela, te escribo",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 23.0,
+          "texto": "desde la ciudad que no duerme"
+        },
+        {
+          "t": 36.5,
+          "texto": "todavía huelo tu cocina"
+        },
+        {
+          "t": 49.5,
+          "texto": "cuando el invierno se pierde"
+        },
+        {
+          "t": 76.0,
+          "texto": "Carta a mi abuela",
+          "parte": "Coro"
+        },
+        {
+          "t": 89.0,
+          "texto": "que el viento te la lleve"
+        },
+        {
+          "t": 115.5,
+          "texto": "Tus manos tejiendo aguayos",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 128.5,
+          "texto": "tus cuentos junto al fogón"
+        },
+        {
+          "t": 142.0,
+          "texto": "todo lo que soy lo aprendí"
+        },
+        {
+          "t": 155.0,
+          "texto": "sentado en tu corazón"
+        },
+        {
+          "t": 181.5,
+          "texto": "Carta a mi abuela",
+          "parte": "Coro"
+        },
+        {
+          "t": 194.5,
+          "texto": "que el viento te la lleve"
+        },
+        {
+          "t": 221.0,
+          "texto": "Carta a mi abuela",
+          "parte": "Final"
+        },
+        {
+          "t": 234.0,
+          "texto": "que el viento te la lleve"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_015.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 46.27,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 83
+  },
+  {
+    "_id": "trk_016",
+    "tipo": "cancion",
+    "titulo": "Subiendo al Alto",
+    "id_artista": 24,
+    "artista": "Los del Alto",
+    "duracion_seg": 211,
+    "generos": [
+      "Rock"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Ruido de altura",
+      "pista": 1
+    },
+    "colaboradores": [
+      {
+        "nombre": "Rodrigo Suárez",
+        "rol": "guitarra"
+      },
+      {
+        "nombre": "Bruno Medina",
+        "rol": "batería"
+      }
+    ],
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Subimos al Alto con el volumen a mil",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 21.0,
+          "texto": "las luces de La Paz debajo"
+        },
+        {
+          "t": 32.0,
+          "texto": "esta noche nadie va a dormir"
+        },
+        {
+          "t": 43.0,
+          "texto": "y el motor no da trabajo"
+        },
+        {
+          "t": 65.0,
+          "texto": "Subiendo al Alto",
+          "parte": "Coro"
+        },
+        {
+          "t": 76.0,
+          "texto": "con la guitarra encendida"
+        },
+        {
+          "t": 98.0,
+          "texto": "La autopista es nuestro escenario",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 109.0,
+          "texto": "la batería es el corazón"
+        },
+        {
+          "t": 120.0,
+          "texto": "si mañana nadie se acuerda"
+        },
+        {
+          "t": 131.0,
+          "texto": "nos quedará esta canción"
+        },
+        {
+          "t": 153.0,
+          "texto": "Subiendo al Alto",
+          "parte": "Coro"
+        },
+        {
+          "t": 164.0,
+          "texto": "con la guitarra encendida"
+        },
+        {
+          "t": 186.0,
+          "texto": "Subiendo al Alto",
+          "parte": "Final"
+        },
+        {
+          "t": 197.0,
+          "texto": "con la guitarra encendida"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_016.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 25.1,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 153
+  },
+  {
+    "_id": "trk_017",
+    "tipo": "cancion",
+    "titulo": "Autopista nocturna",
+    "id_artista": 24,
+    "artista": "Los del Alto",
+    "duracion_seg": 236,
+    "generos": [
+      "Rock",
+      "Hard Rock"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Ruido de altura",
+      "pista": 2
+    },
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Autopista nocturna",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 22.5,
+          "texto": "cuatro carriles de luz"
+        },
+        {
+          "t": 35.0,
+          "texto": "el acelerador al fondo"
+        },
+        {
+          "t": 47.5,
+          "texto": "y en el espejo estás tú"
+        },
+        {
+          "t": 72.5,
+          "texto": "Autopista nocturna",
+          "parte": "Coro"
+        },
+        {
+          "t": 85.0,
+          "texto": "no hay salida, no hay final"
+        },
+        {
+          "t": 110.0,
+          "texto": "Los faros cortan la neblina",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 122.0,
+          "texto": "la radio grita sin piedad"
+        },
+        {
+          "t": 134.5,
+          "texto": "no sé a dónde voy esta noche"
+        },
+        {
+          "t": 147.0,
+          "texto": "pero voy a toda velocidad"
+        },
+        {
+          "t": 172.0,
+          "texto": "Autopista nocturna",
+          "parte": "Coro"
+        },
+        {
+          "t": 184.5,
+          "texto": "no hay salida, no hay final"
+        },
+        {
+          "t": 209.5,
+          "texto": "Autopista nocturna",
+          "parte": "Final"
+        },
+        {
+          "t": 222.0,
+          "texto": "no hay salida, no hay final"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_017.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 28.87,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 133
+  },
+  {
+    "_id": "trk_018",
+    "tipo": "cancion",
+    "titulo": "Pajarito de fierro",
+    "id_artista": 24,
+    "artista": "Los del Alto",
+    "duracion_seg": 199,
+    "generos": [
+      "Rock",
+      "Punk"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Ruido de altura",
+      "pista": 3
+    },
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Pajarito de fierro",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 20.5,
+          "texto": "volando sobre el Alto"
+        },
+        {
+          "t": 30.5,
+          "texto": "con alas de lata vieja"
+        },
+        {
+          "t": 41.0,
+          "texto": "y un motor de sobresalto"
+        },
+        {
+          "t": 61.5,
+          "texto": "Pajarito de fierro",
+          "parte": "Coro"
+        },
+        {
+          "t": 72.0,
+          "texto": "llévame a otro lugar"
+        },
+        {
+          "t": 92.5,
+          "texto": "Tres acordes y una idea",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 102.5,
+          "texto": "no hace falta nada más"
+        },
+        {
+          "t": 113.0,
+          "texto": "gritamos en el garaje"
+        },
+        {
+          "t": 123.0,
+          "texto": "hasta que llega la paz"
+        },
+        {
+          "t": 144.0,
+          "texto": "Pajarito de fierro",
+          "parte": "Coro"
+        },
+        {
+          "t": 154.0,
+          "texto": "llévame a otro lugar"
+        },
+        {
+          "t": 174.5,
+          "texto": "Pajarito de fierro",
+          "parte": "Final"
+        },
+        {
+          "t": 185.0,
+          "texto": "llévame a otro lugar"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_018.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 27.83,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 138
+  },
+  {
+    "_id": "trk_019",
+    "tipo": "cancion",
+    "titulo": "Balada del cholet",
+    "id_artista": 24,
+    "artista": "Los del Alto",
+    "duracion_seg": 262,
+    "generos": [
+      "Rock"
+    ],
+    "fecha_lanzamiento": "2025",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Cinco pisos de colores",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 24.0,
+          "texto": "en la avenida principal"
+        },
+        {
+          "t": 38.0,
+          "texto": "el cholet brilla en la noche"
+        },
+        {
+          "t": 52.0,
+          "texto": "como un barco de cristal"
+        },
+        {
+          "t": 80.0,
+          "texto": "Balada del cholet",
+          "parte": "Coro"
+        },
+        {
+          "t": 94.0,
+          "texto": "el sueño de mi papá"
+        },
+        {
+          "t": 122.0,
+          "texto": "Ladrillo a ladrillo lo hicimos",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 136.0,
+          "texto": "con trabajo y con sudor"
+        },
+        {
+          "t": 150.0,
+          "texto": "en la terraza tocamos"
+        },
+        {
+          "t": 164.0,
+          "texto": "rock para el vecindario entero"
+        },
+        {
+          "t": 192.0,
+          "texto": "Balada del cholet",
+          "parte": "Coro"
+        },
+        {
+          "t": 206.0,
+          "texto": "el sueño de mi papá"
+        },
+        {
+          "t": 234.0,
+          "texto": "Balada del cholet",
+          "parte": "Final"
+        },
+        {
+          "t": 248.0,
+          "texto": "el sueño de mi papá"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_019.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 26.3,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 146
+  },
+  {
+    "_id": "trk_020",
+    "tipo": "cancion",
+    "titulo": "Ceja de El Alto",
+    "id_artista": 24,
+    "artista": "Los del Alto",
+    "duracion_seg": 224,
+    "generos": [
+      "Rock",
+      "Alternativo"
+    ],
+    "fecha_lanzamiento": "2025",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "En la Ceja de El Alto",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 22.0,
+          "texto": "todo pasa a la vez"
+        },
+        {
+          "t": 33.5,
+          "texto": "vendedores, buses y gritos"
+        },
+        {
+          "t": 45.5,
+          "texto": "y yo pensando en vos otra vez"
+        },
+        {
+          "t": 69.0,
+          "texto": "Ceja de El Alto",
+          "parte": "Coro"
+        },
+        {
+          "t": 80.5,
+          "texto": "el centro del mundo es aquí"
+        },
+        {
+          "t": 104.0,
+          "texto": "Un chicle, una carcasa, un pasaje",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 116.0,
+          "texto": "el semáforo nunca cambia"
+        },
+        {
+          "t": 127.5,
+          "texto": "pero entre tanta gente"
+        },
+        {
+          "t": 139.5,
+          "texto": "solo tu sonrisa me alcanza"
+        },
+        {
+          "t": 163.0,
+          "texto": "Ceja de El Alto",
+          "parte": "Coro"
+        },
+        {
+          "t": 174.5,
+          "texto": "el centro del mundo es aquí"
+        },
+        {
+          "t": 198.0,
+          "texto": "Ceja de El Alto",
+          "parte": "Final"
+        },
+        {
+          "t": 210.0,
+          "texto": "el centro del mundo es aquí"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_020.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 25.26,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 152
+  },
+  {
+    "_id": "trk_021",
+    "tipo": "cancion",
+    "titulo": "Una vuelta más",
+    "id_artista": 34,
+    "artista": "DJ Illimani",
+    "duracion_seg": 183,
+    "generos": [
+      "Reggaetón",
+      "Urbano"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Noches de altura",
+      "pista": 1
+    },
+    "colaboradores": [
+      {
+        "nombre": "DJ Illimani",
+        "rol": "producción"
+      },
+      {
+        "nombre": "La Flaka",
+        "rol": "voz invitada"
+      }
+    ],
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Las manos arriba en la pista",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 19.5,
+          "texto": "el bajo golpea el pecho"
+        },
+        {
+          "t": 28.5,
+          "texto": "una vuelta más, una vuelta más"
+        },
+        {
+          "t": 38.0,
+          "texto": "la noche no tiene techo"
+        },
+        {
+          "t": 57.0,
+          "texto": "Una vuelta más",
+          "parte": "Coro"
+        },
+        {
+          "t": 66.0,
+          "texto": "que la noche recién empieza"
+        },
+        {
+          "t": 85.0,
+          "texto": "El DJ sube la música",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 94.0,
+          "texto": "la ciudad se queda atrás"
+        },
+        {
+          "t": 103.5,
+          "texto": "si me buscas estoy bailando"
+        },
+        {
+          "t": 113.0,
+          "texto": "dame una vuelta más"
+        },
+        {
+          "t": 131.5,
+          "texto": "Una vuelta más",
+          "parte": "Coro"
+        },
+        {
+          "t": 141.0,
+          "texto": "que la noche recién empieza"
+        },
+        {
+          "t": 159.5,
+          "texto": "Una vuelta más",
+          "parte": "Final"
+        },
+        {
+          "t": 169.0,
+          "texto": "que la noche recién empieza"
+        }
+      ]
+    },
+    "bpm": 96,
+    "audio_url": "/audio/trk_021.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 41.74,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
     }
-   ]
   },
-  "instrumentos": [
-   "charango",
-   "quena",
-   "bombo"
-  ]
- },
- {
-  "_id": "trk_002",
-  "tipo": "cancion",
-  "titulo": "Morenada del Gran Poder",
-  "id_artista": 6,
-  "artista": "Jorge C. y Los Andinos",
-  "duracion_seg": 256,
-  "generos": [
-   "Folklore",
-   "Morenada"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Raíces de altura",
-   "pista": 2
-  },
-  "colaboradores": [
-   {
-    "nombre": "Banda Pagador",
-    "rol": "bronces"
-   }
-  ],
-  "festividad": "Gran Poder"
- },
- {
-  "_id": "trk_003",
-  "tipo": "cancion",
-  "titulo": "Cumbia del Titicaca",
-  "id_artista": 6,
-  "artista": "Jorge C. y Los Andinos",
-  "duracion_seg": 198,
-  "generos": [
-   "Cumbia",
-   "Andino"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Raíces de altura",
-   "pista": 3
-  }
- },
- {
-  "_id": "trk_004",
-  "tipo": "cancion",
-  "titulo": "Caporal de mi tierra",
-  "id_artista": 6,
-  "artista": "Jorge C. y Los Andinos",
-  "duracion_seg": 231,
-  "generos": [
-   "Folklore",
-   "Caporal"
-  ],
-  "fecha_lanzamiento": "2025",
-  "colaboradores": [
-   {
-    "nombre": "Los Kjarkitas",
-    "rol": "coros"
-   },
-   {
-    "nombre": "Jorge Condori",
-    "rol": "charango"
-   }
-  ]
- },
- {
-  "_id": "trk_005",
-  "tipo": "cancion",
-  "titulo": "Saya del Yungas",
-  "id_artista": 6,
-  "artista": "Jorge C. y Los Andinos",
-  "duracion_seg": 245,
-  "generos": [
-   "Folklore",
-   "Saya"
-  ],
-  "fecha_lanzamiento": "2025"
- },
- {
-  "_id": "trk_006",
-  "tipo": "cancion",
-  "titulo": "Cumbia pa' la fiesta",
-  "id_artista": 6,
-  "artista": "Jorge C. y Los Andinos",
-  "duracion_seg": 187,
-  "generos": [
-   "Cumbia"
-  ],
-  "fecha_lanzamiento": "2026"
- },
- {
-  "_id": "trk_007",
-  "tipo": "cancion",
-  "titulo": "Minibús de las seis",
-  "id_artista": 7,
-  "artista": "Vale Indie",
-  "duracion_seg": 203,
-  "generos": [
-   "Indie",
-   "Pop"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Ciudad de altura",
-   "pista": 1
-  },
-  "letra": {
-   "sincronizada": true,
-   "idioma": "es",
-   "lineas": [
-    {
-     "t": 0,
-     "texto": "Escribo canciones en el minibús"
+  {
+    "_id": "trk_022",
+    "tipo": "cancion",
+    "titulo": "Perreo en Calacoto",
+    "id_artista": 34,
+    "artista": "DJ Illimani",
+    "duracion_seg": 176,
+    "generos": [
+      "Reggaetón",
+      "Urbano"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Noches de altura",
+      "pista": 2
     },
-    {
-     "t": 9,
-     "texto": "con la ciudad de fondo"
+    "bpm": 94,
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Calacoto a medianoche",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 19.0,
+          "texto": "las luces de la zona sur"
+        },
+        {
+          "t": 28.0,
+          "texto": "la música sale del auto"
+        },
+        {
+          "t": 37.0,
+          "texto": "y la pista eres tú"
+        },
+        {
+          "t": 54.5,
+          "texto": "Dale, dale, no pares",
+          "parte": "Coro"
+        },
+        {
+          "t": 63.5,
+          "texto": "que la noche es para bailar"
+        },
+        {
+          "t": 81.5,
+          "texto": "Zapatillas nuevas, gorra de lado",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 90.5,
+          "texto": "el ritmo manda en el lugar"
+        },
+        {
+          "t": 99.5,
+          "texto": "nadie mira el reloj"
+        },
+        {
+          "t": 108.5,
+          "texto": "aquí nadie se quiere marchar"
+        },
+        {
+          "t": 126.0,
+          "texto": "Dale, dale, no pares",
+          "parte": "Coro"
+        },
+        {
+          "t": 135.0,
+          "texto": "que la noche es para bailar"
+        },
+        {
+          "t": 153.0,
+          "texto": "Dale, dale, no pares",
+          "parte": "Final"
+        },
+        {
+          "t": 162.0,
+          "texto": "que la noche es para bailar"
+        }
+      ]
     },
-    {
-     "t": 18,
-     "texto": "cada parada es un verso"
-    },
-    {
-     "t": 27,
-     "texto": "cada curva un acorde nuevo"
+    "audio_url": "/audio/trk_022.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 42.67,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
     }
-   ]
-  }
- },
- {
-  "_id": "trk_008",
-  "tipo": "cancion",
-  "titulo": "Teleférico rojo",
-  "id_artista": 7,
-  "artista": "Vale Indie",
-  "duracion_seg": 189,
-  "generos": [
-   "Indie"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Ciudad de altura",
-   "pista": 2
   },
-  "colaboradores": [
-   {
-    "nombre": "Vale Indie",
-    "rol": "voz"
-   },
-   {
-    "nombre": "Mateo Ríos",
-    "rol": "producción"
-   }
-  ]
- },
- {
-  "_id": "trk_009",
-  "tipo": "cancion",
-  "titulo": "Postales de Sopocachi",
-  "id_artista": 7,
-  "artista": "Vale Indie",
-  "duracion_seg": 221,
-  "generos": [
-   "Indie",
-   "Pop"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Ciudad de altura",
-   "pista": 3
-  }
- },
- {
-  "_id": "trk_010",
-  "tipo": "cancion",
-  "titulo": "Domingo en el Prado",
-  "id_artista": 7,
-  "artista": "Vale Indie",
-  "duracion_seg": 176,
-  "generos": [
-   "Pop"
-  ],
-  "fecha_lanzamiento": "2025"
- },
- {
-  "_id": "trk_011",
-  "tipo": "cancion",
-  "titulo": "Neblina",
-  "id_artista": 7,
-  "artista": "Vale Indie",
-  "duracion_seg": 240,
-  "generos": [
-   "Indie",
-   "Alternativo"
-  ],
-  "fecha_lanzamiento": "2025",
-  "version": "en vivo",
-  "lugar": "Teatro Municipal"
- },
- {
-  "_id": "trk_012",
-  "tipo": "cancion",
-  "titulo": "Lluvia en la ventana",
-  "id_artista": 5,
-  "artista": "Ana Flores Acústico",
-  "duracion_seg": 232,
-  "generos": [
-   "Acústico",
-   "Folk"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Cuerdas",
-   "pista": 1
-  },
-  "letra": {
-   "sincronizada": true,
-   "idioma": "es",
-   "lineas": [
-    {
-     "t": 0,
-     "texto": "Guitarra y voz en la ventana"
+  {
+    "_id": "trk_023",
+    "tipo": "cancion",
+    "titulo": "Luces de neón",
+    "id_artista": 34,
+    "artista": "DJ Illimani",
+    "duracion_seg": 205,
+    "generos": [
+      "Electrónica"
+    ],
+    "fecha_lanzamiento": "2026",
+    "album": {
+      "titulo": "Noches de altura",
+      "pista": 3
     },
-    {
-     "t": 10,
-     "texto": "la lluvia marca el compás"
+    "bpm": 124,
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Luces de neón",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 20.5,
+          "texto": "pintan la ciudad de azul"
+        },
+        {
+          "t": 31.5,
+          "texto": "el sintetizador respira"
+        },
+        {
+          "t": 42.0,
+          "texto": "y en la pista brillas tú"
+        },
+        {
+          "t": 63.0,
+          "texto": "Luces de neón",
+          "parte": "Coro"
+        },
+        {
+          "t": 74.0,
+          "texto": "encienden mi corazón"
+        },
+        {
+          "t": 95.0,
+          "texto": "Pulsos que suben y bajan",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 106.0,
+          "texto": "como el agua del río"
+        },
+        {
+          "t": 116.5,
+          "texto": "cierro los ojos y floto"
+        },
+        {
+          "t": 127.0,
+          "texto": "en este mar de ruido"
+        },
+        {
+          "t": 148.5,
+          "texto": "Luces de neón",
+          "parte": "Coro"
+        },
+        {
+          "t": 159.0,
+          "texto": "encienden mi corazón"
+        },
+        {
+          "t": 180.5,
+          "texto": "Luces de neón",
+          "parte": "Final"
+        },
+        {
+          "t": 191.0,
+          "texto": "encienden mi corazón"
+        }
+      ]
     },
-    {
-     "t": 20,
-     "texto": "no hace falta decir nada"
-    },
-    {
-     "t": 30,
-     "texto": "si la canción lo dice más"
+    "audio_url": "/audio/trk_023.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 31.48,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
     }
-   ]
-  }
- },
- {
-  "_id": "trk_013",
-  "tipo": "cancion",
-  "titulo": "Café de la tarde",
-  "id_artista": 5,
-  "artista": "Ana Flores Acústico",
-  "duracion_seg": 198,
-  "generos": [
-   "Acústico"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Cuerdas",
-   "pista": 2
-  }
- },
- {
-  "_id": "trk_014",
-  "tipo": "cancion",
-  "titulo": "Valle de la Luna",
-  "id_artista": 5,
-  "artista": "Ana Flores Acústico",
-  "duracion_seg": 265,
-  "generos": [
-   "Acústico",
-   "Folk"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Cuerdas",
-   "pista": 3
   },
-  "colaboradores": [
-   {
-    "nombre": "Ana Flores",
-    "rol": "guitarra"
-   },
-   {
-    "nombre": "Luis Arce",
-    "rol": "violín"
-   }
-  ]
- },
- {
-  "_id": "trk_015",
-  "tipo": "cancion",
-  "titulo": "Carta a mi abuela",
-  "id_artista": 5,
-  "artista": "Ana Flores Acústico",
-  "duracion_seg": 248,
-  "generos": [
-   "Acústico",
-   "Folk"
-  ],
-  "fecha_lanzamiento": "2025"
- },
- {
-  "_id": "trk_016",
-  "tipo": "cancion",
-  "titulo": "Subiendo al Alto",
-  "id_artista": 24,
-  "artista": "Los del Alto",
-  "duracion_seg": 211,
-  "generos": [
-   "Rock"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Ruido de altura",
-   "pista": 1
-  },
-  "colaboradores": [
-   {
-    "nombre": "Rodrigo Suárez",
-    "rol": "guitarra"
-   },
-   {
-    "nombre": "Bruno Medina",
-    "rol": "batería"
-   }
-  ],
-  "letra": {
-   "sincronizada": true,
-   "idioma": "es",
-   "lineas": [
-    {
-     "t": 0,
-     "texto": "Subimos al Alto con el volumen a mil"
+  {
+    "_id": "trk_024",
+    "tipo": "cancion",
+    "titulo": "After en la Zona Sur",
+    "id_artista": 34,
+    "artista": "DJ Illimani",
+    "duracion_seg": 312,
+    "generos": [
+      "Electrónica",
+      "House"
+    ],
+    "fecha_lanzamiento": "2025",
+    "bpm": 122,
+    "version": "extendida",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "After en la zona sur",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 27.0,
+          "texto": "el sol todavía no sale"
+        },
+        {
+          "t": 44.0,
+          "texto": "el bombo sigue latiendo"
+        },
+        {
+          "t": 61.0,
+          "texto": "y nadie quiere que se acabe"
+        },
+        {
+          "t": 94.5,
+          "texto": "Que no pare, que no pare",
+          "parte": "Coro"
+        },
+        {
+          "t": 111.5,
+          "texto": "el ritmo hasta el amanecer"
+        },
+        {
+          "t": 145.5,
+          "texto": "La terraza mira al valle",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 162.5,
+          "texto": "el cielo se vuelve violeta"
+        },
+        {
+          "t": 179.5,
+          "texto": "una última canción"
+        },
+        {
+          "t": 196.5,
+          "texto": "y otra más, y otra más"
+        },
+        {
+          "t": 230.0,
+          "texto": "Que no pare, que no pare",
+          "parte": "Coro"
+        },
+        {
+          "t": 247.0,
+          "texto": "el ritmo hasta el amanecer"
+        },
+        {
+          "t": 281.0,
+          "texto": "Que no pare, que no pare",
+          "parte": "Final"
+        },
+        {
+          "t": 298.0,
+          "texto": "el ritmo hasta el amanecer"
+        }
+      ]
     },
-    {
-     "t": 7,
-     "texto": "las luces de La Paz debajo"
-    },
-    {
-     "t": 14,
-     "texto": "esta noche nadie va a dormir"
+    "audio_url": "/audio/trk_024.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 31.48,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
     }
-   ]
-  }
- },
- {
-  "_id": "trk_017",
-  "tipo": "cancion",
-  "titulo": "Autopista nocturna",
-  "id_artista": 24,
-  "artista": "Los del Alto",
-  "duracion_seg": 236,
-  "generos": [
-   "Rock",
-   "Hard Rock"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Ruido de altura",
-   "pista": 2
-  }
- },
- {
-  "_id": "trk_018",
-  "tipo": "cancion",
-  "titulo": "Pajarito de fierro",
-  "id_artista": 24,
-  "artista": "Los del Alto",
-  "duracion_seg": 199,
-  "generos": [
-   "Rock",
-   "Punk"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Ruido de altura",
-   "pista": 3
-  }
- },
- {
-  "_id": "trk_019",
-  "tipo": "cancion",
-  "titulo": "Balada del cholet",
-  "id_artista": 24,
-  "artista": "Los del Alto",
-  "duracion_seg": 262,
-  "generos": [
-   "Rock"
-  ],
-  "fecha_lanzamiento": "2025"
- },
- {
-  "_id": "trk_020",
-  "tipo": "cancion",
-  "titulo": "Ceja de El Alto",
-  "id_artista": 24,
-  "artista": "Los del Alto",
-  "duracion_seg": 224,
-  "generos": [
-   "Rock",
-   "Alternativo"
-  ],
-  "fecha_lanzamiento": "2025"
- },
- {
-  "_id": "trk_021",
-  "tipo": "cancion",
-  "titulo": "Una vuelta más",
-  "id_artista": 34,
-  "artista": "DJ Illimani",
-  "duracion_seg": 183,
-  "generos": [
-   "Reggaetón",
-   "Urbano"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Noches de altura",
-   "pista": 1
   },
-  "colaboradores": [
-   {
-    "nombre": "DJ Illimani",
-    "rol": "producción"
-   },
-   {
-    "nombre": "La Flaka",
-    "rol": "voz invitada"
-   }
-  ],
-  "letra": {
-   "sincronizada": true,
-   "idioma": "es",
-   "lineas": [
-    {
-     "t": 0,
-     "texto": "Las manos arriba en la pista"
+  {
+    "_id": "trk_025",
+    "tipo": "cancion",
+    "titulo": "Sin frenos",
+    "id_artista": 34,
+    "artista": "DJ Illimani",
+    "duracion_seg": 190,
+    "generos": [
+      "Reggaetón"
+    ],
+    "fecha_lanzamiento": "2025",
+    "colaboradores": [
+      {
+        "nombre": "MC Andino",
+        "rol": "rap"
+      }
+    ],
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Sin frenos en la bajada",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 20.0,
+          "texto": "el corazón a mil"
+        },
+        {
+          "t": 29.5,
+          "texto": "no me pidas que me calme"
+        },
+        {
+          "t": 39.5,
+          "texto": "esta noche no sé dormir"
+        },
+        {
+          "t": 59.0,
+          "texto": "Sin frenos, sin frenos",
+          "parte": "Coro"
+        },
+        {
+          "t": 68.5,
+          "texto": "voy directo hacia ti"
+        },
+        {
+          "t": 88.0,
+          "texto": "El bajo empuja la noche",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 98.0,
+          "texto": "las luces pasan de largo"
+        },
+        {
+          "t": 107.5,
+          "texto": "si me caigo me levanto"
+        },
+        {
+          "t": 117.5,
+          "texto": "y vuelvo a bailar despacio"
+        },
+        {
+          "t": 137.0,
+          "texto": "Sin frenos, sin frenos",
+          "parte": "Coro"
+        },
+        {
+          "t": 146.5,
+          "texto": "voy directo hacia ti"
+        },
+        {
+          "t": 166.0,
+          "texto": "Sin frenos, sin frenos",
+          "parte": "Final"
+        },
+        {
+          "t": 176.0,
+          "texto": "voy directo hacia ti"
+        }
+      ]
     },
-    {
-     "t": 6,
-     "texto": "el bajo golpea el pecho"
+    "audio_url": "/audio/trk_025.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 42.67,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
     },
-    {
-     "t": 12,
-     "texto": "una vuelta más, una vuelta más"
-    }
-   ]
+    "bpm": 90
   },
-  "bpm": 96
- },
- {
-  "_id": "trk_022",
-  "tipo": "cancion",
-  "titulo": "Perreo en Calacoto",
-  "id_artista": 34,
-  "artista": "DJ Illimani",
-  "duracion_seg": 176,
-  "generos": [
-   "Reggaetón",
-   "Urbano"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Noches de altura",
-   "pista": 2
+  {
+    "_id": "trk_026",
+    "tipo": "cancion",
+    "titulo": "Huayño de estrellas",
+    "id_artista": 6,
+    "artista": "Jorge C. y Los Andinos",
+    "duracion_seg": 207,
+    "generos": [
+      "Folklore",
+      "Huayño"
+    ],
+    "fecha_lanzamiento": "2024",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Huayño de estrellas",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 21.0,
+          "texto": "bajo el cielo del altiplano"
+        },
+        {
+          "t": 31.5,
+          "texto": "la zampoña llama al viento"
+        },
+        {
+          "t": 42.5,
+          "texto": "y el viento me da la mano"
+        },
+        {
+          "t": 64.0,
+          "texto": "Estrellas, estrellas",
+          "parte": "Coro"
+        },
+        {
+          "t": 74.5,
+          "texto": "alumbren mi camino"
+        },
+        {
+          "t": 96.0,
+          "texto": "Mi pueblo duerme en silencio",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 107.0,
+          "texto": "la llama mira el horizonte"
+        },
+        {
+          "t": 117.5,
+          "texto": "y yo canto este huayño"
+        },
+        {
+          "t": 128.5,
+          "texto": "para que el sol no se esconda"
+        },
+        {
+          "t": 150.0,
+          "texto": "Estrellas, estrellas",
+          "parte": "Coro"
+        },
+        {
+          "t": 160.5,
+          "texto": "alumbren mi camino"
+        },
+        {
+          "t": 182.0,
+          "texto": "Estrellas, estrellas",
+          "parte": "Final"
+        },
+        {
+          "t": 193.0,
+          "texto": "alumbren mi camino"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_026.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 36.92,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 104
   },
-  "bpm": 94
- },
- {
-  "_id": "trk_023",
-  "tipo": "cancion",
-  "titulo": "Luces de neón",
-  "id_artista": 34,
-  "artista": "DJ Illimani",
-  "duracion_seg": 205,
-  "generos": [
-   "Electrónica"
-  ],
-  "fecha_lanzamiento": "2026",
-  "album": {
-   "titulo": "Noches de altura",
-   "pista": 3
+  {
+    "_id": "trk_027",
+    "tipo": "cancion",
+    "titulo": "Dos lunas",
+    "id_artista": 7,
+    "artista": "Vale Indie",
+    "duracion_seg": 214,
+    "generos": [
+      "Pop"
+    ],
+    "fecha_lanzamiento": "2024",
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Dos lunas en el cielo",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 21.0,
+          "texto": "una es tuya y otra es mía"
+        },
+        {
+          "t": 32.5,
+          "texto": "nos miramos desde lejos"
+        },
+        {
+          "t": 43.5,
+          "texto": "esperando el nuevo día"
+        },
+        {
+          "t": 66.0,
+          "texto": "Dos lunas, dos lunas",
+          "parte": "Coro"
+        },
+        {
+          "t": 77.0,
+          "texto": "y un solo corazón"
+        },
+        {
+          "t": 99.5,
+          "texto": "Mensajes que no se envían",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 110.5,
+          "texto": "canciones a medio terminar"
+        },
+        {
+          "t": 122.0,
+          "texto": "si las dos lunas se juntan"
+        },
+        {
+          "t": 133.0,
+          "texto": "ya no tendré que esperar"
+        },
+        {
+          "t": 155.5,
+          "texto": "Dos lunas, dos lunas",
+          "parte": "Coro"
+        },
+        {
+          "t": 166.5,
+          "texto": "y un solo corazón"
+        },
+        {
+          "t": 189.0,
+          "texto": "Dos lunas, dos lunas",
+          "parte": "Final"
+        },
+        {
+          "t": 200.0,
+          "texto": "y un solo corazón"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_027.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 33.68,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 114
   },
-  "bpm": 124
- },
- {
-  "_id": "trk_024",
-  "tipo": "cancion",
-  "titulo": "After en la Zona Sur",
-  "id_artista": 34,
-  "artista": "DJ Illimani",
-  "duracion_seg": 312,
-  "generos": [
-   "Electrónica",
-   "House"
-  ],
-  "fecha_lanzamiento": "2025",
-  "bpm": 122,
-  "version": "extendida"
- },
- {
-  "_id": "trk_025",
-  "tipo": "cancion",
-  "titulo": "Sin frenos",
-  "id_artista": 34,
-  "artista": "DJ Illimani",
-  "duracion_seg": 190,
-  "generos": [
-   "Reggaetón"
-  ],
-  "fecha_lanzamiento": "2025",
-  "colaboradores": [
-   {
-    "nombre": "MC Andino",
-    "rol": "rap"
-   }
-  ]
- },
- {
-  "_id": "trk_026",
-  "tipo": "cancion",
-  "titulo": "Huayño de estrellas",
-  "id_artista": 6,
-  "artista": "Jorge C. y Los Andinos",
-  "duracion_seg": 207,
-  "generos": [
-   "Folklore",
-   "Huayño"
-  ],
-  "fecha_lanzamiento": "2024"
- },
- {
-  "_id": "trk_027",
-  "tipo": "cancion",
-  "titulo": "Dos lunas",
-  "id_artista": 7,
-  "artista": "Vale Indie",
-  "duracion_seg": 214,
-  "generos": [
-   "Pop"
-  ],
-  "fecha_lanzamiento": "2024"
- },
- {
-  "_id": "trk_028",
-  "tipo": "cancion",
-  "titulo": "Raíces",
-  "id_artista": 5,
-  "artista": "Ana Flores Acústico",
-  "duracion_seg": 226,
-  "generos": [
-   "Acústico",
-   "Folklore"
-  ],
-  "fecha_lanzamiento": "2024",
-  "colaboradores": [
-   {
-    "nombre": "Jorge C. y Los Andinos",
-    "rol": "artista invitado"
-   }
-  ]
- },
- {
-  "_id": "pod_001",
-  "tipo": "podcast",
-  "titulo": "Ruta Indie #12: grabar en casa",
-  "id_artista": 7,
-  "artista": "Vale Indie",
-  "duracion_seg": 1860,
-  "generos": [
-   "Podcast",
-   "Música"
-  ],
-  "temporada": 2,
-  "episodio": 12,
-  "invitados": [
-   "Mateo Ríos"
-  ],
-  "temas": [
-   "producción",
-   "home studio"
-  ],
-  "capitulos": [
-   {
-    "t": 0,
-    "titulo": "Intro"
-   },
-   {
-    "t": 300,
-    "titulo": "Micrófonos baratos que suenan bien"
-   },
-   {
-    "t": 1200,
-    "titulo": "Preguntas de oyentes"
-   }
-  ],
-  "fecha_lanzamiento": "2026"
- },
- {
-  "_id": "pod_002",
-  "tipo": "podcast",
-  "titulo": "Ruta Indie #13: vivir de la música en Bolivia",
-  "id_artista": 7,
-  "artista": "Vale Indie",
-  "duracion_seg": 2140,
-  "generos": [
-   "Podcast",
-   "Música"
-  ],
-  "temporada": 2,
-  "episodio": 13,
-  "invitados": [
-   "Jorge Condori",
-   "Ana Flores"
-  ],
-  "temas": [
-   "regalías",
-   "streaming",
-   "shows en vivo"
-  ],
-  "fecha_lanzamiento": "2026"
- },
- {
-  "_id": "alb_001",
-  "tipo": "album",
-  "titulo": "Raíces de altura",
-  "id_artista": 6,
-  "artista": "Jorge C. y Los Andinos",
-  "duracion_seg": 668,
-  "generos": [
-   "Folklore",
-   "Andino"
-  ],
-  "pistas": [
-   "trk_001",
-   "trk_002",
-   "trk_003"
-  ],
-  "sello": "Independiente",
-  "fecha_lanzamiento": "2026"
- }
+  {
+    "_id": "trk_028",
+    "tipo": "cancion",
+    "titulo": "Raíces",
+    "id_artista": 5,
+    "artista": "Ana Flores Acústico",
+    "duracion_seg": 226,
+    "generos": [
+      "Acústico",
+      "Folklore"
+    ],
+    "fecha_lanzamiento": "2024",
+    "colaboradores": [
+      {
+        "nombre": "Jorge C. y Los Andinos",
+        "rol": "artista invitado"
+      }
+    ],
+    "letra": {
+      "sincronizada": true,
+      "idioma": "es",
+      "autoria": "Letra original del proyecto A&J Music",
+      "lineas": [
+        {
+          "t": 10.0,
+          "texto": "Raíces que no se ven",
+          "parte": "Estrofa 1"
+        },
+        {
+          "t": 22.0,
+          "texto": "pero sostienen el árbol"
+        },
+        {
+          "t": 34.0,
+          "texto": "mi voz viene de muy lejos"
+        },
+        {
+          "t": 45.5,
+          "texto": "de mi tierra y de mi barro"
+        },
+        {
+          "t": 69.5,
+          "texto": "Raíces, raíces",
+          "parte": "Coro"
+        },
+        {
+          "t": 81.5,
+          "texto": "lo que soy lo llevo aquí"
+        },
+        {
+          "t": 105.0,
+          "texto": "El charango y la guitarra",
+          "parte": "Estrofa 2"
+        },
+        {
+          "t": 117.0,
+          "texto": "conversan en la oscuridad"
+        },
+        {
+          "t": 129.0,
+          "texto": "lo nuevo y lo de siempre"
+        },
+        {
+          "t": 140.5,
+          "texto": "cantando con la misma verdad"
+        },
+        {
+          "t": 164.5,
+          "texto": "Raíces, raíces",
+          "parte": "Coro"
+        },
+        {
+          "t": 176.5,
+          "texto": "lo que soy lo llevo aquí"
+        },
+        {
+          "t": 200.0,
+          "texto": "Raíces, raíces",
+          "parte": "Final"
+        },
+        {
+          "t": 212.0,
+          "texto": "lo que soy lo llevo aquí"
+        }
+      ]
+    },
+    "audio_url": "/audio/trk_028.mp3",
+    "audio": {
+      "formato": "mp3",
+      "kbps": 64,
+      "loop_seg": 33.98,
+      "licencia": "Pista instrumental propia (sintetizada para el proyecto)"
+    },
+    "bpm": 113
+  },
+  {
+    "_id": "pod_001",
+    "tipo": "podcast",
+    "titulo": "Ruta Indie #12: grabar en casa",
+    "id_artista": 7,
+    "artista": "Vale Indie",
+    "duracion_seg": 1860,
+    "generos": [
+      "Podcast",
+      "Música"
+    ],
+    "temporada": 2,
+    "episodio": 12,
+    "invitados": [
+      "Mateo Ríos"
+    ],
+    "temas": [
+      "producción",
+      "home studio"
+    ],
+    "capitulos": [
+      {
+        "t": 0,
+        "titulo": "Intro"
+      },
+      {
+        "t": 300,
+        "titulo": "Micrófonos baratos que suenan bien"
+      },
+      {
+        "t": 1200,
+        "titulo": "Preguntas de oyentes"
+      }
+    ],
+    "fecha_lanzamiento": "2026"
+  },
+  {
+    "_id": "pod_002",
+    "tipo": "podcast",
+    "titulo": "Ruta Indie #13: vivir de la música en Bolivia",
+    "id_artista": 7,
+    "artista": "Vale Indie",
+    "duracion_seg": 2140,
+    "generos": [
+      "Podcast",
+      "Música"
+    ],
+    "temporada": 2,
+    "episodio": 13,
+    "invitados": [
+      "Jorge Condori",
+      "Ana Flores"
+    ],
+    "temas": [
+      "regalías",
+      "streaming",
+      "shows en vivo"
+    ],
+    "fecha_lanzamiento": "2026"
+  },
+  {
+    "_id": "alb_001",
+    "tipo": "album",
+    "titulo": "Raíces de altura",
+    "id_artista": 6,
+    "artista": "Jorge C. y Los Andinos",
+    "duracion_seg": 668,
+    "generos": [
+      "Folklore",
+      "Andino"
+    ],
+    "pistas": [
+      "trk_001",
+      "trk_002",
+      "trk_003"
+    ],
+    "sello": "Independiente",
+    "fecha_lanzamiento": "2026"
+  }
 ]

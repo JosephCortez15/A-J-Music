@@ -28,11 +28,16 @@
 
   <main id="vista"></main>
 
-  <!-- Reproductor (simulado: no hay archivos de audio, solo el tiempo) -->
+  <!-- Reproductor: audio real (MP3 indicado en "audio_url" del catálogo de MongoDB).
+       Si un contenido no tiene audio (podcasts), el reproductor simula el tiempo. -->
+  <audio id="audio" preload="auto"></audio>
   <footer id="reproductor" hidden>
     <div class="rep-info">
-      <div id="rep-titulo">—</div>
-      <div id="rep-artista" class="tenue">—</div>
+      <div id="rep-portada" class="portada mini"></div>
+      <div style="min-width:0">
+        <div id="rep-titulo">—</div>
+        <div id="rep-artista" class="tenue">—</div>
+      </div>
     </div>
     <div class="rep-centro">
       <div class="rep-botones">
@@ -40,12 +45,25 @@
         <button id="rep-pausa" title="Pausar">❚❚</button>
         <button id="rep-saltar" title="Saltar">⏭</button>
         <button id="rep-detener" title="Detener">■</button>
-        <button id="rep-velocidad" class="chico" title="Velocidad de demostración">x1</button>
+        <button id="rep-velocidad" class="chico" title="Adelantar (para la demostración)">+15 s</button>
       </div>
-      <div class="rep-barra"><span id="rep-t">0:00</span><div class="pista"><div id="rep-progreso"></div></div><span id="rep-dur">0:00</span></div>
+      <div class="rep-barra"><span id="rep-t">0:00</span><div class="pista" id="rep-pista" title="Clic para ir a ese punto"><div id="rep-progreso"></div></div><span id="rep-dur">0:00</span></div>
     </div>
-    <div id="rep-letra" class="rep-letra"></div>
+    <div class="rep-derecha">
+      <div id="rep-letra" class="rep-letra"></div>
+      <div class="fila" style="gap:8px;justify-content:flex-end;flex-wrap:nowrap">
+        <span id="rep-modo" class="etiqueta"></span>
+        <input id="rep-volumen" type="range" min="0" max="1" step="0.05" value="0.8" title="Volumen">
+        <button id="rep-panel" class="chico" title="Mostrar panel: letra, créditos y cola">Letra ☰</button>
+      </div>
+    </div>
   </footer>
+
+  <!-- Panel desplegable a la derecha: lo que suena, letra sincronizada y cola -->
+  <aside id="panel-ahora" aria-hidden="true">
+    <div class="fila espacio"><b>Reproduciendo</b><button id="panel-cerrar" class="boton-texto" title="Cerrar">✕</button></div>
+    <div id="panel-contenido"></div>
+  </aside>
 
   <div id="aviso" role="status"></div>
   <script src="app.js"></script>

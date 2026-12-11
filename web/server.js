@@ -169,6 +169,12 @@ app.post('/api/suscribir', auth(), ruta(async (req) => {
 const LIMITE_SKIPS_FREE = 6;   // regla de negocio: Free salta máximo 6 canciones por hora
 const LIMITE_PLAYLISTS_FREE = 3;
 
+// Regla: la letra sincronizada es un beneficio Premium (Free solo ve que existe)
+function ocultarLetra(usuario, docs) {
+  if (usuario.tipo_cuenta !== 'Premium') docs.forEach((d) => { if (d && d.letra) d.letra = { bloqueada: true }; });
+  return docs;
+}
+
 function esc(t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
 app.get('/api/catalogo', auth(), ruta(async (req) => {
@@ -183,9 +189,7 @@ app.get('/api/catalogo', auth(), ruta(async (req) => {
   }
   if (req.query.familia) filtro.familia = req.query.familia;
   const docs = await db.collection('catalogo').find(filtro).sort({ tipo: 1, titulo: 1 }).toArray();
-  const premium = req.usuario.tipo_cuenta === 'Premium';
-  // Regla: la letra sincronizada es un beneficio Premium
-  docs.forEach((d) => { if (d.letra && !premium) { d.letra = { bloqueada: true }; } });
+  ocultarLetra(req.usuario, docs);
   return { contenidos: docs, familias: NOMBRE_FAMILIA };
 }));
 
@@ -224,7 +228,7 @@ app.get('/api/playlists', auth(), ruta(async (req) => {
   const db = await mongo();
   const listas = await db.collection('playlists').find({ id_usuario: req.usuario.id_usuario }).sort({ creada: 1 }).toArray();
   const ids = [...new Set(listas.flatMap((l) => l.canciones))];
-  const docs = await db.collection('catalogo').find({ _id: { $in: ids } }).toArray();
+  const docs = ocultarLetra(req.usuario, await db.collection('catalogo').find({ _id: { $in: ids } }).toArray());
   const porId = Object.fromEntries(docs.map((d) => [d._id, d]));
   return listas.map((l) => ({ ...l, detalle: l.canciones.map((c) => porId[c]).filter(Boolean) }));
 }));
@@ -295,7 +299,7 @@ app.get('/api/recomendaciones', auth(), ruta(async (req) => {
   return {
     gustos: gustos.map((g) => ({ familia: g._id, nombre: NOMBRE_FAMILIA[g._id] || g._id, plays: g.plays })),
     familia_favorita: familia ? NOMBRE_FAMILIA[familia] : null,
-    recomendadas: recomendadas.slice(0, 8),
+    recomendadas: ocultarLetra(req.usuario, recomendadas.slice(0, 8)),
   };
 }));
 
@@ -510,6 +514,8 @@ app.listen(config.puerto, async () => {
       if ((await db.collection('catalogo').countDocuments({})) === 0) {
         console.log('MongoDB vacío: cargando datos de demostración...');
         await require('./lib/sembrar').sembrar(db);
+      } else {
+        await require('./lib/sembrar').actualizarCatalogo(db);
       }
     } catch (e) { console.warn('AVISO MongoDB:', e.message); }
   }
